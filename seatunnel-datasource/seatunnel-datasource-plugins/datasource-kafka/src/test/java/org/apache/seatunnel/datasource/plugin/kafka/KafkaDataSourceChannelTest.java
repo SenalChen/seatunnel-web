@@ -41,6 +41,8 @@ public class KafkaDataSourceChannelTest {
 
     private static final String KAFKA_PLUGIN_NAME = "kafka";
     private static final String BOOTSTRAP_SERVER = "localhost:9092";
+    //    private static final String BOOTSTRAP_SERVER =
+    // "60.245.209.91:9092,60.245.209.91:9094,60.245.209.91:9096";
 
     private static final Map<String, String> REQUEST_PARAMS =
             new ImmutableMap.Builder<String, String>()

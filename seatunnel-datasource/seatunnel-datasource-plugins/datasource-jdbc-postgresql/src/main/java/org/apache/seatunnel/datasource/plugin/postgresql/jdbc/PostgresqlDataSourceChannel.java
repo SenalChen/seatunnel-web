@@ -199,7 +199,14 @@ public class PostgresqlDataSourceChannel implements DataSourceChannel {
 
     private String getPrimaryKey(DatabaseMetaData metaData, String dbName, String tableName)
             throws SQLException {
-        ResultSet primaryKeysInfo = metaData.getPrimaryKeys(dbName, "%", tableName);
+        String schema = tableName;
+        String table = tableName;
+        String[] split = tableName.split("\\.", 2);
+        if (split.length == 2) {
+            schema = split[0];
+            table = split[1];
+        }
+        ResultSet primaryKeysInfo = metaData.getPrimaryKeys(dbName, schema, table);
         while (primaryKeysInfo.next()) {
             return primaryKeysInfo.getString("COLUMN_NAME");
         }

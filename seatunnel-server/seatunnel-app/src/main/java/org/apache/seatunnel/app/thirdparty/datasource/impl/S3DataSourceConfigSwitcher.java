@@ -31,7 +31,6 @@ import org.apache.seatunnel.app.dynamicforms.FormStructure;
 import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSwitcher;
 import org.apache.seatunnel.app.thirdparty.datasource.DataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
-import org.apache.seatunnel.datasource.plugin.s3.S3OptionRule;
 
 import com.google.auto.service.AutoService;
 import lombok.extern.slf4j.Slf4j;
@@ -41,6 +40,20 @@ import java.util.List;
 @Slf4j
 @AutoService(DataSourceConfigSwitcher.class)
 public class S3DataSourceConfigSwitcher extends AbstractDataSourceConfigSwitcher {
+
+    /** 与 datasource-s3 模块 {@code S3OptionRule} 中 Options.key 保持一致 */
+    private static final String K_PATH = "path";
+
+    private static final String K_SCHEMA = "schema";
+    private static final String K_FILE_FORMAT_TYPE = "file_format_type";
+    private static final String K_PARSE_PARTITION_FROM_PATH = "parse_partition_from_path";
+    private static final String K_DATE_FORMAT = "date_format";
+
+    /** S3OptionRule.DATETIME_FORMAT 实际 key */
+    private static final String K_TIME_FORMAT = "time_format";
+
+    /** S3OptionRule.TIME_FORMAT 实际 key */
+    private static final String K_DATETIME_FORMAT = "datetime_format";
 
     public S3DataSourceConfigSwitcher() {}
 
@@ -60,9 +73,9 @@ public class S3DataSourceConfigSwitcher extends AbstractDataSourceConfigSwitcher
             List<RequiredOption> addRequiredOptions,
             List<Option<?>> addOptionalOptions,
             List<String> excludedKeys) {
-        excludedKeys.add(S3OptionRule.PATH.key());
+        excludedKeys.add(K_PATH);
         if (PluginType.SOURCE.equals(pluginType)) {
-            excludedKeys.add(S3OptionRule.SCHEMA.key());
+            excludedKeys.add(K_SCHEMA);
         }
 
         return super.filterOptionRule(
@@ -90,96 +103,89 @@ public class S3DataSourceConfigSwitcher extends AbstractDataSourceConfigSwitcher
             connectorConfig =
                     connectorConfig
                             .withValue(
-                                    S3OptionRule.SCHEMA.key(),
+                                    K_SCHEMA,
                                     KafkaKingbaseDataSourceConfigSwitcher.SchemaGenerator
                                             .generateSchemaBySelectTableFields(
                                                     virtualTableDetail, selectTableFields)
                                             .root())
                             .withValue(
-                                    S3OptionRule.PATH.key(),
+                                    K_PATH,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.PATH.key())))
+                                                    .get(K_PATH)))
                             .withValue(
-                                    S3OptionRule.TYPE.key(),
+                                    K_FILE_FORMAT_TYPE,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.TYPE.key())))
+                                                    .get(K_FILE_FORMAT_TYPE)))
                             .withValue(
-                                    S3OptionRule.PARSE_PARSE_PARTITION_FROM_PATH.key(),
+                                    K_PARSE_PARTITION_FROM_PATH,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(
-                                                            S3OptionRule
-                                                                    .PARSE_PARSE_PARTITION_FROM_PATH
-                                                                    .key())))
+                                                    .get(K_PARSE_PARTITION_FROM_PATH)))
                             .withValue(
-                                    S3OptionRule.DATE_FORMAT.key(),
+                                    K_DATE_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.DATE_FORMAT.key())))
+                                                    .get(K_DATE_FORMAT)))
                             .withValue(
-                                    S3OptionRule.DATETIME_FORMAT.key(),
+                                    K_TIME_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.DATETIME_FORMAT.key())))
+                                                    .get(K_TIME_FORMAT)))
                             .withValue(
-                                    S3OptionRule.TIME_FORMAT.key(),
+                                    K_DATETIME_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.TIME_FORMAT.key())));
+                                                    .get(K_DATETIME_FORMAT)));
         } else if (PluginType.SINK.equals(pluginType)) {
-            if (virtualTableDetail.getDatasourceProperties().get(S3OptionRule.TIME_FORMAT.key())
-                    == null) {
+            if (virtualTableDetail.getDatasourceProperties().get(K_DATETIME_FORMAT) == null) {
                 throw new IllegalArgumentException("S3 virtual table path is null");
             }
             connectorConfig =
                     connectorConfig
                             .withValue(
-                                    S3OptionRule.PATH.key(),
+                                    K_PATH,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.PATH.key())))
+                                                    .get(K_PATH)))
                             .withValue(
-                                    S3OptionRule.TYPE.key(),
+                                    K_FILE_FORMAT_TYPE,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.TYPE.key())))
+                                                    .get(K_FILE_FORMAT_TYPE)))
                             .withValue(
-                                    S3OptionRule.PARSE_PARSE_PARTITION_FROM_PATH.key(),
+                                    K_PARSE_PARTITION_FROM_PATH,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(
-                                                            S3OptionRule
-                                                                    .PARSE_PARSE_PARTITION_FROM_PATH
-                                                                    .key())))
+                                                    .get(K_PARSE_PARTITION_FROM_PATH)))
                             .withValue(
-                                    S3OptionRule.DATE_FORMAT.key(),
+                                    K_DATE_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.DATE_FORMAT.key())))
+                                                    .get(K_DATE_FORMAT)))
                             .withValue(
-                                    S3OptionRule.DATETIME_FORMAT.key(),
+                                    K_TIME_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.DATETIME_FORMAT.key())))
+                                                    .get(K_TIME_FORMAT)))
                             .withValue(
-                                    S3OptionRule.TIME_FORMAT.key(),
+                                    K_DATETIME_FORMAT,
                                     ConfigValueFactory.fromAnyRef(
                                             virtualTableDetail
                                                     .getDatasourceProperties()
-                                                    .get(S3OptionRule.TIME_FORMAT.key())));
+                                                    .get(K_DATETIME_FORMAT)));
         }
         return super.mergeDatasourceConfig(
                 dataSourceInstanceConfig,

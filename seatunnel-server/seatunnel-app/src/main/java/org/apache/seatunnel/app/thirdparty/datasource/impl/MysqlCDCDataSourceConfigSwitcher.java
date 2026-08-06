@@ -39,6 +39,7 @@ import com.google.auto.service.AutoService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 import static org.apache.seatunnel.app.domain.request.connector.BusinessMode.DATA_INTEGRATION;
 import static org.apache.seatunnel.app.domain.request.connector.BusinessMode.DATA_REPLICA;
@@ -168,26 +169,53 @@ public class MysqlCDCDataSourceConfigSwitcher extends AbstractDataSourceConfigSw
 
     private List<String> mergeDatabaseAndTables(DataSourceOption dataSourceOption) {
         List<String> tables = new ArrayList<>();
+        List<String> selectedTables = dataSourceOption.getTables();
+
+        if (selectedTables == null
+                || selectedTables.stream()
+                        .filter(Objects::nonNull)
+                        .allMatch(table -> table.trim().isEmpty())) {
+            dataSourceOption
+                    .getDatabases()
+                    .forEach(database -> tables.add(getDatabaseAndTable(database, "*")));
+            return tables;
+        }
+
         dataSourceOption
                 .getDatabases()
                 .forEach(
-                        database -> {
-                            dataSourceOption
-                                    .getTables()
-                                    .forEach(
-                                            table -> {
-                                                if (table.contains(".")) {
-                                                    tables.add(table);
-                                                } else {
-                                                    tables.add(
-                                                            getDatabaseAndTable(database, table));
-                                                }
-                                            });
-                        });
+                        database ->
+                                selectedTables.stream()
+                                        .filter(Objects::nonNull)
+                                        .filter(table -> !table.trim().isEmpty())
+                                        .forEach(
+                                                table -> {
+                                                    if (table.contains(".")) {
+                                                        tables.add(table);
+                                                    } else {
+                                                        tables.add(getDatabaseAndTable(database, table));
+                                                    }
+                                                }));
         return tables;
     }
 
     private String getDatabaseAndTable(String database, String table) {
         return String.format("%s.%s", database, table);
+    }
+
+    private Config removeOptions(Config config, List<String> keys) {
+        for (String key : keys) {
+            if (config.hasPath(key)) {
+                config = config.withoutPath(key);
+            }
+            if (key.contains(".") && config.hasPath(quotePath(key))) {
+                config = config.withoutPath(quotePath(key));
+            }
+        }
+        return config;
+    }
+
+    private String quotePath(String key) {
+        return "\"" + key + "\"";
     }
 }

@@ -35,7 +35,9 @@ import org.apache.seatunnel.common.constants.PluginType;
 import com.google.auto.service.AutoService;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @AutoService(DataSourceConfigSwitcher.class)
 @Slf4j
@@ -60,7 +62,10 @@ public class MongoDBDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
             List<RequiredOption> addRequiredOptions,
             List<Option<?>> addOptionalOptions,
             List<String> excludedKeys) {
-        excludedKeys.add(SCHEMA);
+        excludedKeys.addAll(
+                connectorOptionRule.getOptionalOptions().stream()
+                        .map(Option::key)
+                        .collect(Collectors.toCollection(ArrayList::new)));
         return super.filterOptionRule(
                 connectorName,
                 dataSourceOptionRule,

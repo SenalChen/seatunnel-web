@@ -19,7 +19,7 @@
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-datasource-plugins</artifactId>
-        <version>${revision}</version>
+        <version>${st_revision}</version>
     </parent>
 
     <artifactId>datasource-starrocks</artifactId>

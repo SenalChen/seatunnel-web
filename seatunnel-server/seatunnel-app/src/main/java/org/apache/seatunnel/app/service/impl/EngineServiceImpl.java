@@ -17,6 +17,7 @@
 package org.apache.seatunnel.app.service.impl;
 
 import org.apache.seatunnel.app.bean.engine.EngineDataType;
+import org.apache.seatunnel.app.common.Constants;
 import org.apache.seatunnel.app.common.EngineType;
 import org.apache.seatunnel.app.domain.response.engine.Engine;
 import org.apache.seatunnel.app.permission.constants.SeatunnelFuncPermissionKeyConstant;
@@ -37,7 +38,7 @@ public class EngineServiceImpl extends SeatunnelBaseServiceImpl implements IEngi
                             Lists.newArrayList(
                                     //        new Engine("Spark", "2.4.0"),
                                     //        new Engine("Flink", "1.13.6"),
-                                    new Engine(EngineType.SeaTunnel, "2.3.11")));
+                                    new Engine(EngineType.SeaTunnel, Constants.SEATUNNEL_ENGINE_VERSION)));
 
     @Override
     public List<Engine> listSupportEngines() {

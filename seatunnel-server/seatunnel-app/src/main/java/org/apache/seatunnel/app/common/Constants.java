@@ -32,6 +32,8 @@ public final class Constants {
     /** common properties path */
     public static final String COMMON_PROPERTIES_PATH = "/common.properties";
 
+    public static final String SEATUNNEL_ENGINE_VERSION = "2.3.13";
+
     public static final String FORMAT_SS = "%s%s";
     public static final String FORMAT_S_S = "%s/%s";
     public static final String FORMAT_S_S_COLON = "%s:%s";

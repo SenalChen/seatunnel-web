@@ -29,23 +29,36 @@
         <module>datasource-plugins-api</module>
         <module>datasource-all</module>
         <module>datasource-kafka</module>
+        <module>datasource-http</module>
+        <module>datasource-rabbitmq</module>
+        <module>datasource-rocketmq</module>
         <module>datasource-elasticsearch</module>
         <module>datasource-jdbc-hive</module>
         <module>datasource-hive</module>
+        <module>datasource-iceberg</module>
         <module>datasource-starrocks</module>
+        <module>datasource-jdbc-doris</module>
         <module>datasource-jdbc-clickhouse</module>
+        <module>datasource-jdbc-cloudberry</module>
         <module>datasource-jdbc-mysql</module>
+        <module>datasource-jdbc-oceanbase</module>
         <module>datasource-jdbc-oracle</module>
         <module>datasource-jdbc-postgresql</module>
+        <module>datasource-jdbc-kingbase</module>
         <module>datasource-jdbc-redshift</module>
+        <module>datasource-jdbc-snowflake</module>
         <module>datasource-jdbc-sqlserver</module>
         <module>datasource-jdbc-starrocks</module>
         <module>datasource-mysql-cdc</module>
         <module>datasource-s3</module>
+        <module>datasource-sftp</module>
         <module>datasource-sqlserver-cdc</module>
         <module>datasource-jdbc-tidb</module>
         <module>datasource-mongodb</module>
+        <module>datasource-redis</module>
         <module>datasource-jdbc-db2</module>
+        <module>datasource-jdbc-dameng</module>
+        <module>datasource-cassandra</module>
         <module>datasource-fakesource</module>
         <module>datasource-console</module>
     </modules>

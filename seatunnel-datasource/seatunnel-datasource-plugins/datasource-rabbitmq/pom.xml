@@ -19,7 +19,7 @@
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-datasource-plugins</artifactId>
-        <version>${st_revision}</version>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>datasource-rabbitmq</artifactId>

@@ -31,20 +31,20 @@ import ConfigurationForm from './configuration-form'
 import type { PropType } from 'vue'
 import type { NodeInfo } from './types'
 
-const props = {
-  show: {
-    type: Boolean as PropType<boolean>,
-    default: false
-  },
-  nodeInfo: {
-    type: Object as PropType<NodeInfo>,
-    default: {}
-  }
-}
+type NodeSettingInfo = NodeInfo & object
 
 const NodeSetting = defineComponent({
   name: 'SettingNodeModal',
-  props,
+  props: {
+    show: {
+      type: Boolean as PropType<boolean>,
+      default: false
+    },
+    nodeInfo: {
+      type: Object as PropType<NodeSettingInfo>,
+      required: true
+    }
+  },
   emits: ['cancelModal', 'confirmModal'],
   setup(props, ctx) {
     const { t } = useI18n()

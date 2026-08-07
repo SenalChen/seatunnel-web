@@ -227,6 +227,7 @@ The text of each license is the standard Apache 2.0 license.
      (Apache License, Version 2.0) config (com.typesafe:config:1.3.3 - https://github.com/lightbend/config)
      (The Apache Software License, Version 2.0) hazelcast (com.hazelcast:hazelcast:5.1 - https://github.com/hazelcast/hazelcast)
      (Apache License, Version 2.0) SeaTunnel Common (org.apache.seatunnel:seatunnel-common:2.3.13 - https://mvnrepository.com/artifact/org.apache.seatunnel/seatunnel-common)
+     (Apache License, Version 2.0) SeaTunnel Commons Lang3 (org.apache.seatunnel:seatunnel-commons-lang3:2.3.13 - https://mvnrepository.com/artifact/org.apache.seatunnel/seatunnel-commons-lang3)
      (Apache License, Version 2.0) SeaTunnel API (org.apache.seatunnel:seatunnel-api:2.3.13 - https://mvnrepository.com/artifact/org.apache.seatunnel/seatunnel-api)
      (Apache License, Version 2.0) SeaTunnel Config Base (org.apache.seatunnel:seatunnel-config-base:2.3.13 - https://mvnrepository.com/artifact/org.apache.seatunnel/seatunnel-config-base)
      (Apache License, Version 2.0) SeaTunnel Config Shade (org.apache.seatunnel:seatunnel-config-shade:2.3.13 - https://mvnrepository.com/artifact/org.apache.seatunnel/seatunnel-config-shade)

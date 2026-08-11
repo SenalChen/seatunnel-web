@@ -19,13 +19,12 @@ package org.apache.seatunnel.app.domain.request.task;
 
 import org.apache.seatunnel.app.domain.request.BasePageReq;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "listInstanceReq", description = "list instance")
+@Schema(name = "listInstanceReq", description = "list instance")
 public class InstanceListReq extends BasePageReq {
-    @ApiModelProperty(value = "instance name", required = true, dataType = "String")
+    @Schema(description = "instance name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String name;
 }

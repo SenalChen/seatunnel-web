@@ -17,7 +17,7 @@
 
 package org.apache.seatunnel.app.domain.request.task;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotEmpty;
@@ -27,39 +27,38 @@ import java.util.Map;
 
 @Data
 public class ExecuteReq {
-    @ApiModelProperty(value = "script id", required = true, dataType = "Integer", hidden = true)
+    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
     private Long objectId;
 
-    @ApiModelProperty(value = "object type", required = true, dataType = "Integer")
+    @Schema(description = "object type", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
     private Integer objectType;
 
-    @ApiModelProperty(value = "execute content", required = true, dataType = "String")
+    @Schema(description = "execute content", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String content;
 
-    @ApiModelProperty(value = "operator id", required = true, dataType = "Integer", hidden = true)
+    @Schema(description = "operator id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
     private Integer operatorId;
 
-    @ApiModelProperty(value = "script params", required = true, dataType = "Map")
+    @Schema(description = "script params", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Map.class)
     @NotEmpty
     private Map<String, Object> params;
 
-    @ApiModelProperty(
-            value = "execute type",
-            required = true,
-            dataType = "Integer",
+    @Schema(
+            description = "execute type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
             allowableValues = "0, 1, 2, 3")
     private Integer executeType;
 
-    @ApiModelProperty(value = "start time", required = false, dataType = "Date", hidden = true)
+    @Schema(description = "start time", implementation = Date.class, hidden = true)
     private Date startTime = new Date();
 
-    @ApiModelProperty(value = "end time", required = false, dataType = "Date", hidden = true)
+    @Schema(description = "end time", implementation = Date.class, hidden = true)
     private Date endTime = new Date();
 
-    @ApiModelProperty(
-            value = "parallelism number",
-            required = false,
-            dataType = "Integer",
+    @Schema(
+            description = "parallelism number",
+            implementation = Integer.class,
             hidden = true)
     private Integer parallelismNum = 1;
 }

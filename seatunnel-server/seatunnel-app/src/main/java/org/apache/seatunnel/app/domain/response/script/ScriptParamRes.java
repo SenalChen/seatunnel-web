@@ -17,19 +17,18 @@
 
 package org.apache.seatunnel.app.domain.response.script;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "scriptParamRes", description = "script param")
+@Schema(name = "scriptParamRes", description = "script param")
 public class ScriptParamRes {
-    @ApiModelProperty(value = "script param id", dataType = "String")
+    @Schema(description = "script param id", implementation = String.class)
     private int id;
 
-    @ApiModelProperty(value = "script param key", dataType = "String")
+    @Schema(description = "script param key", implementation = String.class)
     private String key;
 
-    @ApiModelProperty(value = "script param value", dataType = "String")
+    @Schema(description = "script param value", implementation = String.class)
     private String value;
 }

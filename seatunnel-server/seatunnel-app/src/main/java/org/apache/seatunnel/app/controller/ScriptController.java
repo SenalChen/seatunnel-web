@@ -42,9 +42,9 @@
 // import org.springframework.web.bind.annotation.RequestParam;
 // import org.springframework.web.bind.annotation.RestController;
 //
-// import io.swagger.annotations.ApiOperation;
-// import io.swagger.annotations.ApiParam;
-// import springfox.documentation.annotations.ApiIgnore;
+// import io.swagger.v3.oas.annotations.Operation;
+// import io.swagger.v3.oas.annotations.Parameter;
+// import io.swagger.v3.oas.annotations.Hidden;
 //
 // import jakarta.annotation.Resource;
 // import jakarta.validation.constraints.NotNull;
@@ -57,21 +57,21 @@
 //    @Resource private IScriptService iScriptService;
 //
 //    @PostMapping
-//    @ApiOperation(value = "add an script with content", httpMethod = "POST")
+//    @Operation(summary = "add an script with content")
 //    public Result<CreateScriptRes> createScript(
 //            @RequestBody @NotNull CreateScriptReq createScriptReq,
-//            @ApiIgnore @UserId Integer operatorId) {
+//            @Hidden @UserId Integer operatorId) {
 //        createScriptReq.setCreatorId(operatorId);
 //        return Result.success(iScriptService.createScript(createScriptReq));
 //    }
 //
 //    @PutMapping("/{scriptId}/content")
-//    @ApiOperation(value = "update script", httpMethod = "PUT")
+//    @Operation(summary = "update script")
 //    public Result<Void> updateScriptContent(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId,
 //            @RequestBody @NotNull UpdateScriptContentReq req,
-//            @ApiIgnore @UserId Integer operatorId) {
+//            @Hidden @UserId Integer operatorId) {
 //        req.setScriptId(scriptId);
 //        req.setMenderId(operatorId);
 //
@@ -80,21 +80,21 @@
 //    }
 //
 //    @DeleteMapping("/{scriptId}")
-//    @ApiOperation(value = "delete script", httpMethod = "DELETE")
+//    @Operation(summary = "delete script")
 //    public Result<Void> delete(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId) {
 //        iScriptService.delete(scriptId);
 //        return Result.success();
 //    }
 //
 //    @GetMapping
-//    @ApiOperation(value = "script list", httpMethod = "GET")
+//    @Operation(summary = "script list")
 //    public Result<PageInfo<ScriptSimpleInfoRes>> list(
-//            @ApiParam(value = "script name") @RequestParam(required = false) String name,
-//            @ApiParam(value = "script status") @RequestParam(required = false) Byte status,
-//            @ApiParam(value = "page num", required = true) @RequestParam Integer pageNo,
-//            @ApiParam(value = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "script name") @RequestParam(required = false) String name,
+//            @Parameter(description = "script status") @RequestParam(required = false) Byte status,
+//            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize) {
 //
 //        final ScriptListReq req = new ScriptListReq();
 //        req.setName(name);
@@ -105,24 +105,24 @@
 //    }
 //
 //    @GetMapping("/{scriptId}/content")
-//    @ApiOperation(value = "fetch script content", httpMethod = "GET")
+//    @Operation(summary = "fetch script content")
 //    public Result<String> fetchScriptContent(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.fetchScriptContent(scriptId));
 //    }
 //
 //    @GetMapping("/{scriptId}")
 //    public Result<ScriptFullInfoRes> detail(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.detail(scriptId));
 //    }
 //
 //    @PutMapping("/{scriptId}/param")
-//    @ApiOperation(value = "update script param", httpMethod = "PUT")
+//    @Operation(summary = "update script param")
 //    public Result<Void> updateScriptParam(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId,
 //            @RequestBody @NotNull UpdateScriptParamReq updateScriptParamReq) {
 //        updateScriptParamReq.setScriptId(scriptId);
@@ -131,19 +131,19 @@
 //    }
 //
 //    @GetMapping("/{scriptId}/param")
-//    @ApiOperation(value = "fetch script param", httpMethod = "GET")
+//    @Operation(summary = "fetch script param")
 //    public Result<List<ScriptParamRes>> fetchScriptParam(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.fetchScriptParam(scriptId));
 //    }
 //
 //    @PatchMapping("/{scriptId}/publish")
-//    @ApiOperation(value = "publish script", httpMethod = "PATCH")
+//    @Operation(summary = "publish script")
 //    public Result<Void> publish(
-//            @ApiParam(value = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
 //                    Integer scriptId,
-//            @ApiIgnore @UserId Integer operatorId) {
+//            @Hidden @UserId Integer operatorId) {
 //
 //        final PublishScriptReq req = new PublishScriptReq();
 //        req.setScriptId(scriptId);

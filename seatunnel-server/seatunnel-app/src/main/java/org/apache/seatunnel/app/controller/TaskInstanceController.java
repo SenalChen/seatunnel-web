@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RequestMapping("/seatunnel/api/v1/task")
 @RestController
@@ -38,7 +38,7 @@ public class TaskInstanceController {
     @Autowired ITaskInstanceService<SeaTunnelJobInstanceDto> taskInstanceService;
 
     @GetMapping("/jobMetrics")
-    @ApiOperation(value = "get the jobMetrics list ", httpMethod = "GET")
+    @Operation(summary = "get the jobMetrics list ")
     public Result<PageInfo<SeaTunnelJobInstanceDto>> getTaskInstanceList(
             @RequestParam(name = "taskName", required = false) String jobDefineName,
             @RequestParam(name = "executorName", required = false) String executorName,

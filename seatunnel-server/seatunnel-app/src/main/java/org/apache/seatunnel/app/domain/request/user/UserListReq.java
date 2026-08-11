@@ -19,13 +19,12 @@ package org.apache.seatunnel.app.domain.request.user;
 
 import org.apache.seatunnel.app.domain.request.BasePageReq;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-@ApiModel(value = "userListReq", description = "user list")
+@Schema(name = "userListReq", description = "user list")
 @Data
 public class UserListReq extends BasePageReq {
-    @ApiModelProperty(value = "user name", required = false, dataType = "String")
+    @Schema(description = "user name", implementation = String.class)
     private String name;
 }

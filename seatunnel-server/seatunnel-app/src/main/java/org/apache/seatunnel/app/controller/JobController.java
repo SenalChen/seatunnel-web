@@ -30,8 +30,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 
@@ -42,21 +42,19 @@ public class JobController {
     @Resource private IJobService jobCRUDService;
 
     @PostMapping("/create")
-    @ApiOperation(
-            value =
-                    "Create a job, In jobDAG for inputPluginId and targetPluginId use the plugin names instead of ids.",
-            httpMethod = "POST")
+    @Operation(
+            summary =
+                    "Create a job, In jobDAG for inputPluginId and targetPluginId use the plugin names instead of ids.")
     public Result<Long> createJob(@RequestBody JobCreateReq jobCreateRequest)
             throws JsonProcessingException {
         return Result.success(jobCRUDService.createJob(jobCreateRequest));
     }
 
     @PutMapping("/update/{jobVersionId}")
-    @ApiOperation(
-            value = "Update a job, all the existing ids should be passed in the request.",
-            httpMethod = "PUT")
+    @Operation(
+            summary = "Update a job, all the existing ids should be passed in the request.")
     public Result<Void> updateJob(
-            @ApiParam(value = "jobVersionId", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "jobVersionId", required = true) @PathVariable long jobVersionId,
             @RequestBody JobCreateReq jobCreateReq)
             throws JsonProcessingException {
         jobCRUDService.updateJob(jobVersionId, jobCreateReq);
@@ -64,9 +62,9 @@ public class JobController {
     }
 
     @GetMapping("/get/{jobVersionId}")
-    @ApiOperation(value = "Get a job detail.", httpMethod = "GET")
+    @Operation(summary = "Get a job detail.")
     public Result<JobRes> getJob(
-            @ApiParam(value = "jobVersionId", required = true) @PathVariable long jobVersionId)
+            @Parameter(description = "jobVersionId", required = true) @PathVariable long jobVersionId)
             throws JsonProcessingException {
         JobRes jobRes = jobCRUDService.getJob(jobVersionId);
         return Result.success(jobRes);

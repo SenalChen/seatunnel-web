@@ -17,8 +17,7 @@
 
 package org.apache.seatunnel.app.domain.response.task;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
@@ -26,38 +25,38 @@ import java.util.Date;
 
 @Data
 @Builder
-@ApiModel(value = "instanceSimpleInfoRes", description = "instance simple information")
+@Schema(name = "instanceSimpleInfoRes", description = "instance simple information")
 public class InstanceSimpleInfoRes {
-    @ApiModelProperty(value = "instance id", dataType = "Long")
+    @Schema(description = "instance id", implementation = Long.class)
     private long instanceId;
 
-    @ApiModelProperty(value = "job id", dataType = "Long")
+    @Schema(description = "job id", implementation = Long.class)
     private long jobId;
 
-    @ApiModelProperty(value = "instance name", dataType = "String")
+    @Schema(description = "instance name", implementation = String.class)
     private String instanceName;
 
-    @ApiModelProperty(value = "submit time", dataType = "Date")
+    @Schema(description = "submit time", implementation = Date.class)
     private Date submitTime;
 
-    @ApiModelProperty(value = "start time", dataType = "Date")
+    @Schema(description = "start time", implementation = Date.class)
     private Date startTime;
 
-    @ApiModelProperty(value = "end time", dataType = "Date")
+    @Schema(description = "end time", implementation = Date.class)
     private Date endTime;
 
-    @ApiModelProperty(value = "next execution time", dataType = "Date")
+    @Schema(description = "next execution time", implementation = Date.class)
     private Date nextExecutionTime;
 
-    @ApiModelProperty(value = "task status", dataType = "String")
+    @Schema(description = "task status", implementation = String.class)
     private String status;
 
-    @ApiModelProperty(value = "execution duration", dataType = "String")
+    @Schema(description = "execution duration", implementation = String.class)
     private String executionDuration;
 
-    @ApiModelProperty(value = "retry times", dataType = "Long")
+    @Schema(description = "retry times", implementation = Long.class)
     private long retryTimes;
 
-    @ApiModelProperty(value = "run frequency", dataType = "String")
+    @Schema(description = "run frequency", implementation = String.class)
     private String runFrequency;
 }

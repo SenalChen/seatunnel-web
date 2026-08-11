@@ -36,8 +36,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import lombok.extern.slf4j.Slf4j;
 
 import jakarta.annotation.Resource;
@@ -54,18 +54,18 @@ public class JobExecutorController {
     @Resource private ITaskInstanceService<SeaTunnelJobInstanceDto> taskInstanceService;
 
     @PostMapping("/execute")
-    @ApiOperation(value = "Execute synchronization tasks", httpMethod = "POST")
+    @Operation(summary = "Execute synchronization tasks")
     public Result<Long> jobExecutor(
-            @ApiParam(value = "jobDefineId", required = true) @RequestParam("jobDefineId")
+            @Parameter(description = "jobDefineId", required = true) @RequestParam("jobDefineId")
                     Long jobDefineId,
             @RequestBody(required = false) JobExecParam executeParam) {
         return jobExecutorService.jobExecute(jobDefineId, executeParam);
     }
 
     @GetMapping("/resource")
-    @ApiOperation(value = "get the resource for job executor", httpMethod = "GET")
+    @Operation(summary = "get the resource for job executor")
     public Result<JobExecutorRes> resource(
-            @ApiParam(value = "Job define id", required = true) @RequestParam Long jobDefineId)
+            @Parameter(description = "Job define id", required = true) @RequestParam Long jobDefineId)
             throws IOException {
         try {
             JobExecutorRes executeResource =
@@ -79,34 +79,34 @@ public class JobExecutorController {
 
     @GetMapping("/pause")
     public Result<Void> jobPause(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
         return jobExecutorService.jobPause(jobInstanceId);
     }
 
     @GetMapping("/restore")
     public Result<Void> jobRestore(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
         return jobExecutorService.jobStore(jobInstanceId);
     }
 
     @GetMapping("/status")
-    @ApiOperation(value = "get job execution status", httpMethod = "GET")
+    @Operation(summary = "get job execution status")
     Result<JobExecutionStatus> getJobExecutionStatus(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
         return taskInstanceService.getJobExecutionStatus(jobInstanceId);
     }
 
     @GetMapping("/detail")
-    @ApiOperation(value = "get job execution status and some more details", httpMethod = "GET")
+    @Operation(summary = "get job execution status and some more details")
     Result<SeaTunnelJobInstanceDto> getJobExecutionDetail(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
         return taskInstanceService.getJobExecutionDetail(jobInstanceId);
     }
 
     @DeleteMapping("/delete")
-    @ApiOperation(value = "Deletes given job instance id", httpMethod = "DELETE")
+    @Operation(summary = "Deletes given job instance id")
     Result<Void> deleteJobInstance(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
         return taskInstanceService.deleteJobInstanceById(jobInstanceId);
     }
 }

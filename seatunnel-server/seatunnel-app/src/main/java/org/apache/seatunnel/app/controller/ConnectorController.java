@@ -28,8 +28,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 
@@ -43,37 +43,37 @@ public class ConnectorController {
     @Resource private IConnectorService connectorService;
 
     @GetMapping("/sources")
-    @ApiOperation(value = "list all source connector", httpMethod = "GET")
+    @Operation(summary = "list all source connector")
     public Result<List<ConnectorInfo>> listSource(
             @RequestParam(defaultValue = "ALL") ConnectorStatus status) {
         return Result.success(connectorService.listSources(status));
     }
 
     @GetMapping("/transforms")
-    @ApiOperation(value = "list all transforms", httpMethod = "GET")
+    @Operation(summary = "list all transforms")
     public Result<List<ConnectorInfo>> listAllTransform() {
         return Result.success(connectorService.listTransforms());
     }
 
     @GetMapping("/sinks")
-    @ApiOperation(value = "list all sink connector", httpMethod = "GET")
+    @Operation(summary = "list all sink connector")
     public Result<List<ConnectorInfo>> listSink(
             @RequestParam(defaultValue = "ALL") ConnectorStatus status) {
         return Result.success(connectorService.listSinks(status));
     }
 
     @GetMapping("/sync")
-    @ApiOperation(value = "sync all connector from disk", httpMethod = "GET")
+    @Operation(summary = "sync all connector from disk")
     public Result<List<ConnectorInfo>> sync() throws IOException {
         connectorService.sync();
         return Result.success();
     }
 
     @GetMapping("/form")
-    @ApiOperation(value = "get source connector form structure", httpMethod = "GET")
+    @Operation(summary = "get source connector form structure")
     public Result<String> getConnectorFormStructure(
-            @ApiParam(value = "connector type", required = true) @RequestParam String connectorType,
-            @ApiParam(value = "connector name", required = true) @RequestParam
+            @Parameter(description = "connector type", required = true) @RequestParam String connectorType,
+            @Parameter(description = "connector name", required = true) @RequestParam
                     String connectorName) {
         return Result.success(
                 JsonUtils.toJsonString(

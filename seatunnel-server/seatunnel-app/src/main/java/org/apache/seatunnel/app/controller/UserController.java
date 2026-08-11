@@ -39,8 +39,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
@@ -52,15 +52,15 @@ public class UserController {
     @Resource private IUserService iUserService;
 
     @PostMapping
-    @ApiOperation(value = "add user", httpMethod = "POST")
+    @Operation(summary = "add user")
     public Result<AddUserRes> add(@RequestBody @NotNull AddUserReq addReq) {
         return Result.success(iUserService.add(addReq));
     }
 
     @PutMapping("/{userId}")
-    @ApiOperation(value = "update user", httpMethod = "PUT")
+    @Operation(summary = "update user")
     public Result<Void> update(
-            @ApiParam(value = "user id", required = true) @PathVariable(value = "userId")
+            @Parameter(description = "user id", required = true) @PathVariable(value = "userId")
                     Integer userId,
             @RequestBody @NotNull UpdateUserReq updateReq) {
         updateReq.setUserId(userId);
@@ -70,20 +70,20 @@ public class UserController {
     }
 
     @DeleteMapping("/{userId}")
-    @ApiOperation(value = "delete user", httpMethod = "DELETE")
+    @Operation(summary = "delete user")
     public Result<Void> delete(
-            @ApiParam(value = "user id", required = true) @PathVariable(value = "userId")
+            @Parameter(description = "user id", required = true) @PathVariable(value = "userId")
                     Integer userId) {
         iUserService.delete(userId);
         return Result.success();
     }
 
     @GetMapping
-    @ApiOperation(value = "user list", httpMethod = "GET")
+    @Operation(summary = "user list")
     public Result<PageInfo<UserSimpleInfoRes>> list(
-            @ApiParam(value = "user name") @RequestParam(required = false) String name,
-            @ApiParam(value = "page num", required = true) @RequestParam Integer pageNo,
-            @ApiParam(value = "page size", required = true) @RequestParam Integer pageSize) {
+            @Parameter(description = "user name") @RequestParam(required = false) String name,
+            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
+            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize) {
         final UserListReq req = new UserListReq();
         req.setName(name);
         req.setPageNo(pageNo);
@@ -93,18 +93,18 @@ public class UserController {
     }
 
     @PatchMapping("/{userId}/enable")
-    @ApiOperation(value = "enable a user", httpMethod = "PATCH")
+    @Operation(summary = "enable a user")
     public Result<Void> enable(
-            @ApiParam(value = "user id", required = true) @PathVariable(value = "userId")
+            @Parameter(description = "user id", required = true) @PathVariable(value = "userId")
                     Integer userId) {
         iUserService.enable(userId);
         return Result.success();
     }
 
     @PutMapping("/{userId}/disable")
-    @ApiOperation(value = "disable a user", httpMethod = "PUT")
+    @Operation(summary = "disable a user")
     public Result<Void> disable(
-            @ApiParam(value = "user id", required = true) @PathVariable(value = "userId")
+            @Parameter(description = "user id", required = true) @PathVariable(value = "userId")
                     Integer userId) {
         iUserService.disable(userId);
         return Result.success();

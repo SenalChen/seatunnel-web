@@ -17,15 +17,14 @@
 
 package org.apache.seatunnel.app.domain.request.user;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotNull;
 
-@ApiModel(value = "updateUserReq", description = "update an exists user request")
+@Schema(name = "updateUserReq", description = "update an exists user request")
 @Data
 public class UpdateUserReq extends BaseUserReq {
-    @ApiModelProperty(value = "user id", required = true, dataType = "Integer", hidden = true)
+    @Schema(description = "user id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
     @NotNull private Integer userId;
 }

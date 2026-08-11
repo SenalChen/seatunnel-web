@@ -17,15 +17,15 @@
 
 package org.apache.seatunnel.app.domain.request;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
 public class BasePageReq {
-    @ApiModelProperty(value = "page number", required = true, dataType = "Integer")
+    @Schema(description = "page number", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
     private Integer pageNo;
 
-    @ApiModelProperty(value = "page size", required = true, dataType = "Integer")
+    @Schema(description = "page size", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
     private Integer pageSize;
 
     public int getRealPageNo() {

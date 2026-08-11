@@ -19,39 +19,38 @@ package org.apache.seatunnel.app.domain.response.datasource;
 
 import org.apache.seatunnel.app.domain.response.BaseInfo;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
 import java.util.Map;
 
 @Data
-@ApiModel(value = "VirtualTable Detail Response", description = "virtual table detail info")
+@Schema(name = "VirtualTable Detail Response", description = "virtual table detail info")
 public class VirtualTableDetailRes extends BaseInfo {
 
-    @ApiModelProperty(value = "table id", required = true, dataType = "String")
+    @Schema(description = "table id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String tableId;
 
-    @ApiModelProperty(value = "datasource id", required = true, dataType = "String")
+    @Schema(description = "datasource id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String datasourceId;
 
-    @ApiModelProperty(value = "datasource name", required = true, dataType = "String")
+    @Schema(description = "datasource name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String datasourceName;
 
-    @ApiModelProperty(value = "database name", required = true, dataType = "String")
+    @Schema(description = "database name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String databaseName;
 
-    @ApiModelProperty(value = "plugin name", required = true, dataType = "String")
+    @Schema(description = "plugin name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String pluginName;
 
-    @ApiModelProperty(value = "table name", required = true, dataType = "String")
+    @Schema(description = "table name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
     private String tableName;
 
-    @ApiModelProperty(value = "table description", dataType = "String")
+    @Schema(description = "table description", implementation = String.class)
     private String description;
 
-    @ApiModelProperty(value = "table properties", dataType = "List")
+    @Schema(description = "table properties", implementation = List.class)
     private List<VirtualTableFieldRes> fields;
 
     private Map<String, String> datasourceProperties;

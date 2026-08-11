@@ -53,9 +53,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.Operation;
 
 import jakarta.annotation.Resource;
 
@@ -80,32 +82,32 @@ public class SeatunnelDatasourceController extends BaseController {
     private static final List<String> wsSupportDatasources =
             PropertyUtils.getList(Constants.WS_SUPPORT_DATASOURCES, Constants.COMMA);
 
-    @ApiOperation(value = "create datasource", notes = "create datasource")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "create datasource", description = "create datasource")
+    @Parameters({
+        @Parameter(
                 name = "datasourceName",
-                value = "datasource name",
+                description = "datasource name",
                 required = true,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "pluginName",
-                value = "plugin name",
+                description = "plugin name",
                 required = true,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "description",
-                value = "description",
+                description = "description",
                 required = false,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "datasourceConfig",
-                value = "datasource config",
+                description = "datasource config",
                 required = true,
-                dataType = "String",
-                paramType = "query")
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY)
     })
     @PostMapping("/create")
     Result<String> createDatasource(@RequestBody DatasourceReq req) {
@@ -120,20 +122,20 @@ public class SeatunnelDatasourceController extends BaseController {
                         stringStringMap));
     }
 
-    @ApiOperation(value = "test datasource connection", notes = "test datasource connection")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "test datasource connection", description = "test datasource connection")
+    @Parameters({
+        @Parameter(
                 name = "pluginName",
-                value = "plugin name",
+                description = "plugin name",
                 required = true,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "datasourceConfig",
-                value = "datasource config",
+                description = "datasource config",
                 required = true,
-                dataType = "String",
-                paramType = "query")
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY)
     })
     @PostMapping("/check/connect")
     Result<Boolean> testConnect(@RequestBody DatasourceCheckReq req) {
@@ -142,26 +144,26 @@ public class SeatunnelDatasourceController extends BaseController {
                         req.getPluginName(), DEFAULT_PLUGIN_VERSION, req.getDatasourceConfig()));
     }
 
-    @ApiOperation(value = "update datasource", notes = "update datasource")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "update datasource", description = "update datasource")
+    @Parameters({
+        @Parameter(
                 name = "datasourceName",
-                value = "datasource name",
+                description = "datasource name",
                 required = false,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "description",
-                value = "description",
+                description = "description",
                 required = false,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "datasourceConfig",
-                value = "datasource config",
+                description = "datasource config",
                 required = false,
-                dataType = "String",
-                paramType = "query")
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY)
     })
     @PutMapping("/{id}")
     Result<Boolean> updateDatasource(
@@ -176,53 +178,53 @@ public class SeatunnelDatasourceController extends BaseController {
                         stringStringMap));
     }
 
-    @ApiOperation(value = "delete datasource by id", notes = "delete datasource by id")
+    @Operation(summary = "delete datasource by id", description = "delete datasource by id")
     @DeleteMapping("/{id}")
     Result<Boolean> deleteDatasource(@PathVariable("id") String id) {
         Long datasourceId = Long.parseLong(id);
         return Result.success(datasourceService.deleteDatasource(datasourceId));
     }
 
-    @ApiOperation(value = "get datasource detail", notes = "get datasource detail")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "get datasource detail", description = "get datasource detail")
+    @Parameters({
+        @Parameter(
                 name = "userId",
-                value = "user id",
+                description = "user id",
                 required = true,
-                dataType = "String",
-                paramType = "query"),
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
     })
     @GetMapping("/{id}")
     Result<DatasourceDetailRes> getDatasource(@PathVariable("id") String id) {
         return Result.success(datasourceService.queryDatasourceDetailById(id));
     }
 
-    @ApiOperation(value = "get datasource list", notes = "get datasource list")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "get datasource list", description = "get datasource list")
+    @Parameters({
+        @Parameter(
                 name = "searchVal",
-                value = "search value",
+                description = "search value",
                 required = false,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "pluginName",
-                value = "plugin name",
+                description = "plugin name",
                 required = false,
-                dataType = "String",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "pageNo",
-                value = "page no",
+                description = "page no",
                 required = false,
-                dataType = "Integer",
-                paramType = "query"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = Integer.class),
+                in = ParameterIn.QUERY),
+        @Parameter(
                 name = "pageSize",
-                value = "page size",
+                description = "page size",
                 required = false,
-                dataType = "Integer",
-                paramType = "query")
+                schema = @Schema(implementation = Integer.class),
+                in = ParameterIn.QUERY)
     })
     @GetMapping("/list")
     Result<PageInfo<DatasourceRes>> getDatasourceList(
@@ -262,15 +264,14 @@ public class SeatunnelDatasourceController extends BaseController {
         return Result.success(datasourceResPageInfo);
     }
 
-    @ApiOperation(value = "get datasource type list", notes = "get datasource type list")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "get datasource type list", description = "get datasource type list")
+    @Parameters({
+        @Parameter(
                 name = "showVirtualDataSource",
-                value = "show virtual datasource",
+                description = "show virtual datasource",
                 required = false,
-                defaultValue = "true",
-                dataType = "Boolean",
-                paramType = "query")
+                schema = @Schema(implementation = Boolean.class, defaultValue = "true"),
+                in = ParameterIn.QUERY)
     })
     @GetMapping("/support-datasources")
     Result<Map<Integer, List<DataSourcePluginInfo>>> getSupportDatasources(

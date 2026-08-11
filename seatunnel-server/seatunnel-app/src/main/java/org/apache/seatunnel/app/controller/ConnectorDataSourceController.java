@@ -31,8 +31,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 
@@ -46,52 +46,52 @@ public class ConnectorDataSourceController {
     @Resource private IConnectorService connectorService;
 
     @GetMapping("/sources")
-    @ApiOperation(value = "Use jobID to list source DataSourceInstance", httpMethod = "GET")
+    @Operation(summary = "Use jobID to list source DataSourceInstance")
     public Result<List<DataSourceInstance>> listSource(
-            @ApiParam(value = "jobCode", required = true) @RequestParam Long jobId,
-            @ApiParam(value = "SceneMode", required = true) @RequestParam SceneMode sceneMode,
-            @ApiParam(value = "ConnectorStatus", required = true) @RequestParam
+            @Parameter(description = "jobCode", required = true) @RequestParam Long jobId,
+            @Parameter(description = "SceneMode", required = true) @RequestParam SceneMode sceneMode,
+            @Parameter(description = "ConnectorStatus", required = true) @RequestParam
                     ConnectorStatus status) {
         return Result.success(
                 connectorService.listSourceDataSourceInstances(jobId, sceneMode, status));
     }
 
     @GetMapping("/sinks")
-    @ApiOperation(value = "Use jobID to list sink DataSourceInstance", httpMethod = "GET")
+    @Operation(summary = "Use jobID to list sink DataSourceInstance")
     public Result<List<DataSourceInstance>> listSink(
-            @ApiParam(value = "jobCode", required = true) @RequestParam Long jobId,
-            @ApiParam(value = "ConnectorStatus", required = true) @RequestParam
+            @Parameter(description = "jobCode", required = true) @RequestParam Long jobId,
+            @Parameter(description = "ConnectorStatus", required = true) @RequestParam
                     ConnectorStatus status) {
         return Result.success(connectorService.listSinkDataSourcesInstances(jobId, status));
     }
 
     @GetMapping("/transforms")
-    @ApiOperation(value = "Use jobID to list  transforms", httpMethod = "GET")
+    @Operation(summary = "Use jobID to list  transforms")
     public Result<List<ConnectorInfo>> listAllTransform(
-            @ApiParam(value = "jobCode", required = true) @RequestParam Long jobId) {
+            @Parameter(description = "jobCode", required = true) @RequestParam Long jobId) {
         return Result.success(connectorService.listTransformsForJob(jobId));
     }
 
     @GetMapping("/sync")
-    @ApiOperation(value = "sync all connector from disk", httpMethod = "GET")
+    @Operation(summary = "sync all connector from disk")
     public Result<List<ConnectorInfo>> sync() throws IOException {
         connectorService.sync();
         return Result.success();
     }
 
     @GetMapping("/form")
-    @ApiOperation(value = "get datasource instance form structure", httpMethod = "GET")
+    @Operation(summary = "get datasource instance form structure")
     public Result<String> getDatasourceInstanceFormStructure(
-            @ApiParam(value = "jobCode", required = false)
+            @Parameter(description = "jobCode", required = false)
                     @RequestParam(required = false, value = "jobCode")
                     Long jobId,
-            @ApiParam(value = "connector type", required = true)
+            @Parameter(description = "connector type", required = true)
                     @RequestParam(required = true, value = "connectorType")
                     String connectorType,
-            @ApiParam(value = "connector name", required = false)
+            @Parameter(description = "connector name", required = false)
                     @RequestParam(required = false, value = "connectorName")
                     String connectorName,
-            @ApiParam(value = "dataSource instanceId", required = false)
+            @Parameter(description = "dataSource instanceId", required = false)
                     @RequestParam(required = false, value = "dataSourceInstanceId")
                     Long dataSourceInstanceId) {
         if (PluginType.TRANSFORM.getType().equals(connectorType)) {

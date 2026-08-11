@@ -17,31 +17,31 @@
 
 package org.apache.seatunnel.app.domain.response.user;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
 public class BaseUserInfoRes {
-    @ApiModelProperty(value = "user id", dataType = "int")
+    @Schema(description = "user id", implementation = int.class)
     private int id;
 
-    @ApiModelProperty(value = "user name", dataType = "String")
+    @Schema(description = "user name", implementation = String.class)
     private String name;
 
-    @ApiModelProperty(value = "user token", dataType = "String")
+    @Schema(description = "user token", implementation = String.class)
     private String token;
 
-    @ApiModelProperty(value = "user status", dataType = "type")
+    @Schema(description = "user status")
     private byte status;
 
-    @ApiModelProperty(value = "user type", dataType = "type")
+    @Schema(description = "user type")
     private byte type;
 
-    @ApiModelProperty(value = "user create time", dataType = "Date")
+    @Schema(description = "user create time", implementation = Date.class)
     private Date createTime;
 
-    @ApiModelProperty(value = "user update time", dataType = "Date")
+    @Schema(description = "user update time", implementation = Date.class)
     private Date updateTime;
 }

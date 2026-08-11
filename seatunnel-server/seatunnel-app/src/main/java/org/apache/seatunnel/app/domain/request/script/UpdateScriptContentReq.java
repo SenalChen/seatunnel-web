@@ -17,27 +17,26 @@
 
 package org.apache.seatunnel.app.domain.request.script;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Data
-@ApiModel(value = "updateScriptContentReq", description = "update an exist script content request")
+@Schema(name = "updateScriptContentReq", description = "update an exist script content request")
 public class UpdateScriptContentReq {
-    @ApiModelProperty(value = "script id", required = true, dataType = "Integer", hidden = true)
+    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
     private Integer scriptId;
 
-    @ApiModelProperty(value = "script id", required = true, dataType = "Integer")
+    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
     @NotBlank
     private String content;
 
-    @ApiModelProperty(
-            value = "script mender id",
-            required = true,
-            dataType = "Integer",
+    @Schema(
+            description = "script mender id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
             hidden = true)
     @NotNull private Integer menderId;
 }

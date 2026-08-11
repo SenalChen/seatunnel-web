@@ -19,13 +19,12 @@ package org.apache.seatunnel.app.domain.request.script;
 
 import org.apache.seatunnel.app.domain.request.BasePageReq;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-@ApiModel(value = "scriptListReq", description = "script list")
+@Schema(name = "scriptListReq", description = "script list")
 @Data
 public class ScriptListReq extends BasePageReq {
-    @ApiModelProperty(value = "script name", required = false, dataType = "String")
+    @Schema(description = "script name", implementation = String.class)
     private String name;
 }

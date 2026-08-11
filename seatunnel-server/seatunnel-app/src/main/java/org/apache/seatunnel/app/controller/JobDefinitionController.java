@@ -36,8 +36,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 
@@ -55,7 +55,7 @@ public class JobDefinitionController {
      * @return created job id
      */
     @PostMapping
-    @ApiOperation(value = "create job definition", httpMethod = "POST")
+    @Operation(summary = "create job definition")
     Result<Long> createJobDefinition(@RequestBody JobReq jobReq)
             throws CodeGenerateUtils.CodeGenerateException {
         if (jobService.getJob(jobReq.getName()).isEmpty()) {
@@ -66,25 +66,25 @@ public class JobDefinitionController {
     }
 
     @GetMapping
-    @ApiOperation(value = "get job definition", httpMethod = "GET")
+    @Operation(summary = "get job definition")
     Result<PageInfo<JobDefinitionRes>> getJobDefinition(
-            @ApiParam(value = "job name") @RequestParam(required = false) String searchName,
-            @ApiParam(value = "page num", required = true) @RequestParam Integer pageNo,
-            @ApiParam(value = "page size", required = true) @RequestParam Integer pageSize,
-            @ApiParam(value = "job mode") @RequestParam(required = false) String jobMode) {
+            @Parameter(description = "job name") @RequestParam(required = false) String searchName,
+            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
+            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize,
+            @Parameter(description = "job mode") @RequestParam(required = false) String jobMode) {
         return Result.success(jobService.getJob(searchName, pageNo, pageSize, jobMode));
     }
 
     @GetMapping("/{jobId}")
-    @ApiOperation(value = "get job definition", httpMethod = "GET")
+    @Operation(summary = "get job definition")
     Result<JobDefinition> getJobDefinition(@PathVariable long jobId) {
         return Result.success(jobService.getJobDefinitionByJobId(jobId));
     }
 
     @DeleteMapping
-    @ApiOperation(value = "delete job definition", httpMethod = "DELETE")
+    @Operation(summary = "delete job definition")
     Result<Void> deleteJobDefinition(
-            @ApiParam(value = "id", required = true) @RequestParam long id) {
+            @Parameter(description = "id", required = true) @RequestParam long id) {
         jobService.deleteJob(id);
         jobTask.deleteTaskByVersionId(id);
         return Result.success();

@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 
 import jakarta.annotation.Resource;
 
@@ -39,13 +39,13 @@ public class EngineController {
     @Resource private IEngineService engineService;
 
     @GetMapping("/list")
-    @ApiOperation(value = "list all supported engines", httpMethod = "GET")
+    @Operation(summary = "list all supported engines")
     public Result<List<Engine>> listSupportEngines() {
         return Result.success(engineService.listSupportEngines());
     }
 
     @GetMapping("/type")
-    @ApiOperation(value = "list all supported Data Type", httpMethod = "GET")
+    @Operation(summary = "list all supported Data Type")
     public Result<List<String>> listSupportDataTypes() {
         return Result.success(
                 engineService.listSupportDataTypes().stream()

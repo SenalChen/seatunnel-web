@@ -33,8 +33,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import jakarta.annotation.Resource;
 
@@ -45,43 +45,43 @@ public class JobTaskController {
     @Resource private IJobTaskService jobTaskService;
 
     @PostMapping("/dag/{jobVersionId}")
-    @ApiOperation(value = "save job dag", httpMethod = "POST")
+    @Operation(summary = "save job dag")
     Result<JobTaskCheckRes> saveJobDAG(
-            @ApiParam(value = "job version id", required = true) @PathVariable long jobVersionId,
-            @ApiParam(value = "task info", required = true) @RequestBody JobDAG jobDAG) {
+            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "task info", required = true) @RequestBody JobDAG jobDAG) {
         return Result.success(jobTaskService.saveJobDAG(jobVersionId, jobDAG));
     }
 
     @GetMapping("/{jobVersionId}")
-    @ApiOperation(value = "get job task and dag info", httpMethod = "GET")
+    @Operation(summary = "get job task and dag info")
     Result<JobTaskInfo> getJob(
-            @ApiParam(value = "job version id", required = true) @PathVariable long jobVersionId) {
+            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId) {
         return Result.success(jobTaskService.getTaskConfig(jobVersionId));
     }
 
     @PostMapping("/task/{jobVersionId}")
-    @ApiOperation(value = "save or update single task", httpMethod = "POST")
+    @Operation(summary = "save or update single task")
     Result<Void> saveSingleTask(
-            @ApiParam(value = "job version id", required = true) @PathVariable long jobVersionId,
-            @ApiParam(value = "task info", required = true) @RequestBody
+            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "task info", required = true) @RequestBody
                     PluginConfig pluginConfig) {
         jobTaskService.saveSingleTask(jobVersionId, pluginConfig);
         return Result.success();
     }
 
     @GetMapping("/task/{jobVersionId}")
-    @ApiOperation(value = "get single task", httpMethod = "GET")
+    @Operation(summary = "get single task")
     Result<PluginConfig> getSingleTask(
-            @ApiParam(value = "job version id", required = true) @PathVariable long jobVersionId,
-            @ApiParam(value = "task plugin id", required = true) @RequestParam String pluginId) {
+            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "task plugin id", required = true) @RequestParam String pluginId) {
         return Result.success(jobTaskService.getSingleTask(jobVersionId, pluginId));
     }
 
     @DeleteMapping("/task/{jobVersionId}")
-    @ApiOperation(value = "delete single task", httpMethod = "DELETE")
+    @Operation(summary = "delete single task")
     Result<Void> deleteSingleTask(
-            @ApiParam(value = "job version id", required = true) @PathVariable long jobVersionId,
-            @ApiParam(value = "task plugin id", required = true) @RequestParam String pluginId) {
+            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "task plugin id", required = true) @RequestParam String pluginId) {
         jobTaskService.deleteSingleTask(jobVersionId, pluginId);
         return Result.success();
     }

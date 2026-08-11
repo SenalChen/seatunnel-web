@@ -47,7 +47,7 @@ public class ExecuteReq {
             description = "execute type",
             requiredMode = Schema.RequiredMode.REQUIRED,
             implementation = Integer.class,
-            allowableValues = "0, 1, 2, 3")
+            allowableValues = {"0", "1", "2", "3"})
     private Integer executeType;
 
     @Schema(description = "start time", implementation = Date.class, hidden = true)

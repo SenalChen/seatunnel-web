@@ -17,8 +17,15 @@
 
 package org.apache.seatunnel.app.config;
 
+import org.apache.seatunnel.app.domain.request.task.ExecuteReq;
+
+import io.swagger.v3.core.converter.ModelConverters;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.media.Schema;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -32,5 +39,14 @@ public class OpenApiConfigTest {
         assertEquals("1.0.0", openAPI.getInfo().getVersion());
         assertEquals("API description of Seatunnel", openAPI.getInfo().getDescription());
         assertEquals("https://seatunnel.apache.org/", openAPI.getInfo().getTermsOfService());
+    }
+
+    @Test
+    public void testExecuteTypeAllowsFourValues() {
+        Map<String, Schema> schemas = ModelConverters.getInstance().read(ExecuteReq.class);
+        Schema<?> executeReqSchema = schemas.get("ExecuteReq");
+        Schema<?> executeTypeSchema = executeReqSchema.getProperties().get("executeType");
+
+        assertEquals(Arrays.asList(0, 1, 2, 3), executeTypeSchema.getEnum());
     }
 }

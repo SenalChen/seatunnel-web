@@ -80,9 +80,11 @@ public class SeatunnelWebAdapter implements WebMvcConfigurer {
                         "/swagger-resources/**",
                         "/webjars/**",
                         "/v2/**",
+                        "/v3/api-docs/**",
                         "*.html",
                         "/ui/**",
                         "/error",
+                        "/swagger-ui/**",
                         "/swagger-ui.html**");
     }
 

@@ -19,8 +19,6 @@ server:
   port: 8801
 
 spring:
-  config:
-    import: optional:classpath:.env[.properties],optional:file:.env[.properties]
   application:
     name: seatunnel
   jackson:
@@ -49,12 +47,18 @@ spring:
     max-pool-size: 20
     queue-capacity: 100
 
+springdotenv:
+  export-to-system-properties: true
+
 jwt:
   expireTime: 86400
   secretKey: ${JWT_SECRET_KEY}
   algorithm: HS256
 
 seatunnel-web:
+  engine:
+    home: ${SEATUNNEL_HOME}
+  base-directory: ${ST_WEB_BASEDIR_PATH}
   logs:
     path: logs
   datasource:

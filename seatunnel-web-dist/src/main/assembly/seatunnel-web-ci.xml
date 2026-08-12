@@ -40,6 +40,9 @@
             <includes>
                 <include>*.*</include>
             </includes>
+            <excludes>
+                <exclude>seatunnel_server_h2.sql</exclude>
+            </excludes>
             <outputDirectory>script</outputDirectory>
         </fileSet>
         <fileSet>
@@ -67,6 +70,13 @@
             <directory>${basedir}/.././</directory>
             <includes>
                 <include>DISCLAIMER</include>
+            </includes>
+            <outputDirectory>.</outputDirectory>
+        </fileSet>
+        <fileSet>
+            <directory>${basedir}/.././</directory>
+            <includes>
+                <include>.env.example</include>
             </includes>
             <outputDirectory>.</outputDirectory>
         </fileSet>

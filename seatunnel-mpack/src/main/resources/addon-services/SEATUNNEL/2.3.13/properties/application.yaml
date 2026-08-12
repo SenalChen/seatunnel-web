@@ -64,24 +64,3 @@ jwt:
   expireTime: {{jwt_expire_time}}
   secretKey: {{jwt_secret_key}}
   algorithm: {{jwt_algorithm}}
-
----
-spring:
-  config:
-    activate:
-      on-profile: h2
-  sql:
-    init:
-      schema-locations: classpath*:script/seatunnel_server_h2.sql
-  datasource:
-    driver-class-name: org.h2.Driver
-    url: jdbc:h2:mem:seatunnel;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=true
-    username: sa
-    password: sa
-  h2:
-    console:
-      enabled: true
-      path: /h2
-      settings:
-        trace: false
-        web-allow-others: false

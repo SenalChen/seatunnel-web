@@ -1,7 +1,6 @@
 springboot3-dotenv and spring-dotenv 5.1.0
 Upstream project: https://github.com/paulschwarz/spring-dotenv
 MIT source: https://github.com/paulschwarz/spring-dotenv/blob/main/LICENSE
-
 dotenv-java 3.2.0 (runtime dependency of spring-dotenv 5.1.0)
 Upstream project: https://github.com/cdimascio/dotenv-java
 Apache-2.0 source: https://github.com/cdimascio/dotenv-java/blob/master/LICENSE
@@ -237,4 +236,3 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-

@@ -11,8 +11,8 @@ When running the tests on Java 17, add the following VM options:
 -DitJvmArgs="-Xmx1024m --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED"
 
 While running integrations tests from IDE, ensure following VM options are set
-SEATUNNEL_HOME=/some/path/apache-seatunnel-2.3.13
-ST_WEB_BASEDIR_PATH=/some/path/seatunnel-web-dist/target/apache-seatunnel-web-1.0.3-SNAPSHOT/apache-seatunnel-web-1.0.3-SNAPSHOT
+-DSEATUNNEL_HOME=/some/path/apache-seatunnel-2.3.13
+-DST_WEB_BASEDIR_PATH=/some/path/seatunnel-web-dist/target/apache-seatunnel-web-1.0.3-SNAPSHOT/apache-seatunnel-web-1.0.3-SNAPSHOT
 
 These integration-test values are passed to the test process as Maven system properties (or IDE VM options). They are separate from local application startup: `SeatunnelApplication` loads `SEATUNNEL_HOME` and `ST_WEB_BASEDIR_PATH`, together with the database and JWT settings, from the project-root `.env` created from `.env.example`. On Windows, use forward slashes in paths. Do not copy application `.env` values into test commands or this document.
 

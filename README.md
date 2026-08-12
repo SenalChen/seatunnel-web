@@ -48,7 +48,7 @@ If you want to deploy and run SeaTunnel Web, Please turn to [3 Run SeaTunnel Web
 #### 2.1 Install SeaTunnel Zeta Engine Server
 You have two ways to get the SeaTunnel installer package. Build from source code or download from the SeaTunnel website.
 
-**The SeaTunnel version used here is only for writing this document to show you the process used, and does not necessarily represent the correct version. SeaTunnel Web and SeaTunnel Engine have strict version dependencies, and you can confirm the specific version mapping through xxx. Now only support build SeaTunnel Web and Seatunnel Zeta Engine in local, Because it is necessary to ensure that the seatunnel-api in SeaTunnel Web and the version in SeaTunnel Zeta Engine are the same.**
+**SeaTunnel Web 1.0.3-SNAPSHOT supports SeaTunnel Engine 2.3.13. The `seatunnel-api` version in SeaTunnel Web must match the Engine version.**
 
 ##### 2.1.1 Build from source code and deploy
 * Get the source package from https://seatunnel.apache.org/download or https://github.com/apache/seatunnel.git
@@ -117,7 +117,7 @@ To run SeaTunnel Web on the server, you need to first have a SeaTunnel Zeta Engi
 
 You have two ways to get the SeaTunnel installer package. Build from source code or download from the SeaTunnel website.
 
-**The SeaTunnel version used here is only for writing this document to show you the process used, and does not necessarily represent the correct version. SeaTunnel Web and SeaTunnel Engine have strict version dependencies, and you can confirm the specific version mapping through xxx**
+**SeaTunnel Web 1.0.3-SNAPSHOT supports SeaTunnel Engine 2.3.13. The client and server installations must use this matching version.**
 
 ##### 3.1.1 Build from source code
 * Get the source package from https://seatunnel.apache.org/download or https://github.com/apache/seatunnel.git
@@ -172,7 +172,7 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 
 #### 3.5 Config application and Run SeaTunnel Web Backend Server
 
-* Supply the MySQL connection and JWT secret through environment variables; do not write secrets into `application.yml`.
+* From the extracted package root, copy `.env.example` to `.env` and fill in `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET_KEY`, `SEATUNNEL_HOME`, and `ST_WEB_BASEDIR_PATH`. On Windows, use forward slashes in paths. Do not write secrets into `application.yml`.
 
 * Copy `$SEATUNNEL_HOME/config/hazelcast-client.yaml` to `apache-seatunnel-web-${project.version}/conf/`
 * Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` file to `apache-seatunnel-web-${project.version}/conf/` dir.
@@ -183,6 +183,8 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 cd apache-seatunnel-web-${project.version}
 sh bin/seatunnel-backend-daemon.sh start
 ```
+
+Run the daemon from the package root so Java can load `.env`; the script does not require these values to be exported in the shell.
 
 Accessing in a browser http://127.0.0.1:8801/ui/ Okay, the default username and password are admin/admin.
 

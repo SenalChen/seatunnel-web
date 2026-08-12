@@ -22,22 +22,9 @@ set -
 
 WORKDIR=$(cd "$(dirname "$0")" || exit; pwd)
 
-# check
-check() {
-  # check whether the SEATUNNEL_HOME exists or not.
-  if [ "${SEATUNNEL_HOME}" ];then
-  	echo "Load connectors from ${SEATUNNEL_HOME}"
-  else
-  	echo "SEATUNNEL_HOME is not be set. Please check it."
-  	exit 1
-  fi
-}
-
 # start
 start() {
   echo "starting seatunnel-web..."
-
-  check
 
   LOGDIR=${WORKDIR}/../logs
   # Create the log directory if it does not exist

@@ -71,6 +71,13 @@
             </includes>
             <outputDirectory>.</outputDirectory>
         </fileSet>
+        <fileSet>
+            <directory>${basedir}/.././</directory>
+            <includes>
+                <include>.env.example</include>
+            </includes>
+            <outputDirectory>.</outputDirectory>
+        </fileSet>
         <!-- maven wrapper tools -->
         <fileSet>
             <directory>${basedir}/.././</directory>

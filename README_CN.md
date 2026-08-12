@@ -39,7 +39,7 @@ SeaTunnel是下一代超高性能、分布式、海量数据集成工具。它�
 #### 2.1 安装SeaTunnel Zeta引擎服务器
 有两种方法可以获得SeaTunnel安装包。从源代码构建或从SeaTunnel网站下载。
 
-**此处使用的SeaTunnel版本仅用于编写本文档以向您展示所使用的过程，并不一定代表正确的版本。SeaTunnel Web和SeaTunnel Engine有严格的版本依赖关系，您可以通过确认具体的版本对应关系。现在只支持在本地构建SeaTunnel Web和SeaTunnel Zeta Engine，因为有必要确保SeaTunnel Web中的SeaTunnel-api与SeaTunnel Zeta Engine中的版本相同**
+**SeaTunnel Web 1.0.3-SNAPSHOT 支持 SeaTunnel Engine 2.3.13。SeaTunnel Web 中的 `seatunnel-api` 版本必须与 Engine 版本一致。**
 ##### 2.1.1 从源代码构建和部署
 * 从 https://seatunnel.apache.org/download 或 https://github.com/apache/seatunnel.git 获取源包
 * 请按照 [从源码构建 SeaTunnel 来构建 SeaTunnel](https://seatunnel.apache.org/zh-CN/docs/start-v2/locally/deployment/#从源码构建seatunnel)。
@@ -106,7 +106,7 @@ npm run dev
 
 有两种方法可以获得SeaTunnel安装包。从源代码构建或从SeaTunnel网站下载。
 
-**此处使用的SeaTunnel版本仅用于编写本文档以向您展示所使用的过程，并不一定代表正确的版本。SeaTunnel Web和SeaTunnel Engine有严格的版本依赖关系，您可以通过xxx确认具体的版本对应关系**
+**SeaTunnel Web 1.0.3-SNAPSHOT 支持 SeaTunnel Engine 2.3.13，客户端与服务端必须使用匹配版本。**
 
 ##### 3.1.1 从源码编译
 * 从 https://seatunnel.apache.org/download 或 https://github.com/apache/seatunnel.git 获取源码包
@@ -163,7 +163,7 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 
 #### 3.5 配置应用并运行 SeaTunnel Web 后端服务
 
-* 通过环境变量提供 MySQL 连接参数和 JWT 密钥，不要将密钥写入 `application.yml`。
+* 在解压后的安装包根目录将 `.env.example` 复制为 `.env`，填写 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET_KEY`、`SEATUNNEL_HOME` 和 `ST_WEB_BASEDIR_PATH`。Windows 路径使用正斜杠。不要将密钥写入 `application.yml`。
 
 * 复制 `$SEATUNNEL_HOME/config/hazelcast-client.yaml` 到 `apache-seatunnel-web-${project.version}/conf/`
 * 复制 `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` 文件到 `apache-seatunnel-web-${project.version}/conf/` 目录.
@@ -174,6 +174,8 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 cd apache-seatunnel-web-${project.version}
 sh bin/seatunnel-backend-daemon.sh start
 ```
+
+请从安装包根目录启动 daemon，让 Java 加载 `.env`；脚本不要求预先将这些值导出为 shell 环境变量。
 
 在浏览器中访问 http://127.0.0.1:8801/ui/ , 默认用户名和密码是 admin/admin.
 

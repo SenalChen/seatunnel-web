@@ -8,6 +8,7 @@ asm-tree-9.10.jar
 aspectjweaver-1.9.25.1.jar
 auto-service-annotations-1.0.1.jar
 checker-qual-3.10.0.jar
+classmate-1.7.3.jar
 checkpoint-storage-api-2.3.13.jar
 checkpoint-storage-local-file-2.3.13.jar
 commons-codec-1.18.0.jar

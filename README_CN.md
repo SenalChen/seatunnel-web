@@ -23,6 +23,8 @@ SeaTunnel是下一代超高性能、分布式、海量数据集成工具。它�
 
 注意:一些细节请参考 docs/QuickStart.md
 
+环境要求：JDK 17、Maven 3.6.3 或更高版本。SeaTunnel Web 1.0.3-SNAPSHOT 对应 SeaTunnel Engine 2.3.13。
+
 ### 1 准备Apache SeaTunnel环境
 
 因为SeaTunnel Web使用SeaTunnel Java客户端来提交作业，所以运行SeaTunnel Web需要首先准备SeaTunnel Zeta Engine服务。
@@ -41,7 +43,6 @@ SeaTunnel是下一代超高性能、分布式、海量数据集成工具。它�
 ##### 2.1.1 从源代码构建和部署
 * 从 https://seatunnel.apache.org/download 或 https://github.com/apache/seatunnel.git 获取源包
 * 请按照 [从源码构建 SeaTunnel 来构建 SeaTunnel](https://seatunnel.apache.org/zh-CN/docs/start-v2/locally/deployment/#从源码构建seatunnel)。
-* 在构建之后，需要设置一个环境变量`ST_WEB_BASEDIR_PATH`来表示数据源shade包的位置。将使用自定义类加载器来基于此加载数据源shade包。例如:`ST_WEB_BASEDIR_PATH=/seatunnel-web-dist/target/apache-seatunnel-web-1.0.3-SNAPSHOT/`
 然后你可以在`${Your_code_dir}/seatunnel-dist/target`下获取安装包，例如:`apache-seatunnel-2.3.13-bin.tar.gz`。
 * 执行`tar -zxvf apache-seatunnel-2.3.13-bin.tar.gz`解压安装包。
 * 运行`cd apache-seatunnel-2.3.13 & sh bin/seatunnel-cluster.sh -d`运行SeaTunnel Zeta Engine Server。
@@ -72,19 +73,11 @@ sh build.sh code
 
 #### 2.4 配置应用程序并运行SeaTunnel Web后端服务器
 
-1. 编辑 `seatunnel-server/seatunnel-app/src/main/resources/application.yml` 写数据库连接信息
-
-![img.png](docs/images/application_config.png)
-
-2. 编辑 `seatunnel-server/seatunnel-app/src/main/resources/application.yml` 添加 `jwt.secretKey` 值. 例如: `https://github.com/apache/seatunnel` (注意: 不能太短).
-3. 复制 `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` 文件 到 `seatunnel-web/seatunnel-server/seatunnel-app/src/main/resources` 目录.
-4. 运行 `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java` 如果没有报错，说明seatunnel web后端服务启动成功。注意，你必须设置 `-DSEATUNNEL_HOME=${your_seatunnel_install_path}` 像这样:
-
-![img.png](docs/images/idea_st_home.png)
-
-由于数据源插件是动态加载的，所以需要设置相关的环境变量:
-
-![img.png](docs/images/st_web_basedir_path.png)
+1. 在项目根目录将 `.env.example` 复制为 `.env`，填写 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET_KEY`、`SEATUNNEL_HOME` 和 `ST_WEB_BASEDIR_PATH`。不要把 MySQL 凭据或 JWT 密钥写入 `application.yml`。
+2. Windows 的 `.env` 路径使用正斜杠，例如 `C:/apps/apache-seatunnel-2.3.13`。
+3. 将 `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` 复制到 `seatunnel-server/seatunnel-app/src/main/resources`。
+4. 保持工作目录为项目根目录，运行 `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java`。应用会加载根目录 `.env`，无需再在 IDEA 中单独配置 VM options 或环境变量。
+5. Swagger UI 地址为 `http://localhost:8801/swagger-ui.html`。
 
 #### 2.3 运行SeaTunnel Web Front End
 
@@ -170,10 +163,7 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 
 #### 3.5 配置应用并运行 SeaTunnel Web 后端服务
 
-* 编辑 `apache-seatunnel-web-${project.version}/conf/application.yml` 在文件中填写数据库连接信息和数据服务接口相关信息。
-* 编辑 `apache-seatunnel-web-${project.version}/conf/application.yml` 文件, 填写 `jwt.secretKey` 密钥. 例如: `https://github.com/apache/seatunnel` (注意: 不能太短).
-
-![image](docs/images/application_config.png)
+* 通过环境变量提供 MySQL 连接参数和 JWT 密钥，不要将密钥写入 `application.yml`。
 
 * 复制 `$SEATUNNEL_HOME/config/hazelcast-client.yaml` 到 `apache-seatunnel-web-${project.version}/conf/`
 * 复制 `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` 文件到 `apache-seatunnel-web-${project.version}/conf/` 目录.

@@ -31,6 +31,8 @@ Click it if your want to know more about our design. 👉🏻[Design](https://gi
 
 Notice: Some details please refer to the docs/QuickStart.md
 
+Prerequisites: JDK 17 and Maven 3.6.3 or later. SeaTunnel Web 1.0.3-SNAPSHOT uses SeaTunnel Engine 2.3.13.
+
 ### 1 Preparing the Apache SeaTunnel environment
 
 Because SeaTunnel Web uses the SeaTunnel Java Client to submit jobs, running SeaTunnel Web requires preparing a SeaTunnel Zeta Engine service first.
@@ -51,7 +53,6 @@ You have two ways to get the SeaTunnel installer package. Build from source code
 ##### 2.1.1 Build from source code and deploy
 * Get the source package from https://seatunnel.apache.org/download or https://github.com/apache/seatunnel.git
 * Please follow [Build SeaTunnel From Source Code](https://seatunnel.apache.org/docs/start-v2/locally/deployment#build-seatunnel-from-source-code) to build the SeaTunnel. 
-* After building, it is necessary to set an environment variable `ST_WEB_BASEDIR_PATH` to represent the location of the data source shade package. A custom class loader will be used to load the data source shade package based on this. For example: `ST_WEB_BASEDIR_PATH=/seatunnel-web-dist/target/apache-seatunnel-web-1.0.3-SNAPSHOT/`
 * Then you can get the installer package in `${Your_code_dir}/seatunnel-dist/target`, For example:`apache-seatunnel-2.3.13-bin.tar.gz`
 * Run `tar -zxvf apache-seatunnel-2.3.13-bin.tar.gz` to unzip the installer package.
 * Run `cd apache-seatunnel-2.3.13 & sh bin/seatunnel-cluster.sh -d` to run the SeaTunnel Zeta Engine Server.
@@ -83,17 +84,11 @@ sh build.sh code
 
 #### 2.4 Config application and Run SeaTunnel Web Backend Server
 
-1. Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml` Fill in the database connection information
-  ![img.png](docs/images/application_config.png)
-2. Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml`, add `jwt.secretKey` value. Eg: https://github.com/apache/seatunnel(Notice that cannot be too short).
-3. Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` file to `seatunnel-web/seatunnel-server/seatunnel-app/src/main/resources` dir.
-4. Run `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java` If there are no errors reported, the seatunnel web backend service is successfully started. Notice that, you must set `-DSEATUNNEL_HOME=${your_seatunnel_install_path}` like this:
-
-![img.png](docs/images/idea_st_home.png)
-
-Because the data source plugin is dynamically loaded, it is necessary to set relevant environment variables:
-
-![img.png](docs/images/st_web_basedir_path.png)
+1. From the project root, copy `.env.example` to `.env` and fill in `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET_KEY`, `SEATUNNEL_HOME`, and `ST_WEB_BASEDIR_PATH`. Do not put MySQL credentials or the JWT secret in `application.yml`.
+2. On Windows, use forward slashes in `.env` paths, for example `C:/apps/apache-seatunnel-2.3.13`.
+3. Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` to `seatunnel-server/seatunnel-app/src/main/resources`.
+4. Keep the working directory at the project root and run `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java`. The application loads the root `.env`; separate IDEA VM options or environment-variable configuration are not required.
+5. Open Swagger UI at `http://localhost:8801/swagger-ui.html`.
 
 #### 2.3 Run SeaTunnel Web Front End
 
@@ -177,10 +172,7 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 
 #### 3.5 Config application and Run SeaTunnel Web Backend Server
 
-* Edit `apache-seatunnel-web-${project.version}/conf/application.yml` Fill in the database connection information and DS interface related information in the file.
-* Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml`, add `jwt.secretKey` value. Eg: https://github.com/apache/seatunnel(Notice that cannot be too short).
-
-![image](docs/images/application_config.png)
+* Supply the MySQL connection and JWT secret through environment variables; do not write secrets into `application.yml`.
 
 * Copy `$SEATUNNEL_HOME/config/hazelcast-client.yaml` to `apache-seatunnel-web-${project.version}/conf/`
 * Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` file to `apache-seatunnel-web-${project.version}/conf/` dir.

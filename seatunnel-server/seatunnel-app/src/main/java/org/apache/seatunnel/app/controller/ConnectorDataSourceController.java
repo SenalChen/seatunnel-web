@@ -33,7 +33,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 import java.io.IOException;
@@ -49,7 +48,8 @@ public class ConnectorDataSourceController {
     @Operation(summary = "Use jobID to list source DataSourceInstance")
     public Result<List<DataSourceInstance>> listSource(
             @Parameter(description = "jobCode", required = true) @RequestParam Long jobId,
-            @Parameter(description = "SceneMode", required = true) @RequestParam SceneMode sceneMode,
+            @Parameter(description = "SceneMode", required = true) @RequestParam
+                    SceneMode sceneMode,
             @Parameter(description = "ConnectorStatus", required = true) @RequestParam
                     ConnectorStatus status) {
         return Result.success(

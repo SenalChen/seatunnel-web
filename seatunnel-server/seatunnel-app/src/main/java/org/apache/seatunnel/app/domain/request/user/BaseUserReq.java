@@ -18,21 +18,32 @@
 package org.apache.seatunnel.app.domain.request.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 @Data
 public class BaseUserReq {
-    @Schema(description = "user name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "user name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String username;
 
-    @Schema(description = "user password", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "user password",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String password;
 
-    @Schema(description = "user status", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "user status",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private Byte status;
 
-    @Schema(description = "user type", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "user type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private Byte type;
 }

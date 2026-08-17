@@ -22,10 +22,16 @@ import lombok.Data;
 
 @Data
 public class BasePageReq {
-    @Schema(description = "page number", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "page number",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer pageNo;
 
-    @Schema(description = "page size", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "page size",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer pageSize;
 
     public int getRealPageNo() {

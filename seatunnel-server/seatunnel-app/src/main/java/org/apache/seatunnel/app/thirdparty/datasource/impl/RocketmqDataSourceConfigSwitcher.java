@@ -32,8 +32,9 @@ import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSw
 import org.apache.seatunnel.app.thirdparty.datasource.DataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
 
-import com.google.auto.service.AutoService;
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.auto.service.AutoService;
 
 import java.util.Arrays;
 import java.util.List;
@@ -68,12 +69,7 @@ public class RocketmqDataSourceConfigSwitcher extends AbstractDataSourceConfigSw
             List<String> excludedKeys) {
         excludedKeys.addAll(
                 Arrays.asList(
-                        NAMESRV_ADDR,
-                        ACCESS_CHANNEL,
-                        TOPIC,
-                        TAG,
-                        CONSUMER_GROUP,
-                        PRODUCER_GROUP));
+                        NAMESRV_ADDR, ACCESS_CHANNEL, TOPIC, TAG, CONSUMER_GROUP, PRODUCER_GROUP));
         return super.filterOptionRule(
                 connectorName,
                 dataSourceOptionRule,
@@ -100,7 +96,8 @@ public class RocketmqDataSourceConfigSwitcher extends AbstractDataSourceConfigSw
         }
         String topic = resolveTopic(dataSourceOption, virtualTableDetail);
         if (StringUtils.isNotBlank(topic)) {
-            connectorConfig = connectorConfig.withValue(TOPIC, ConfigValueFactory.fromAnyRef(topic));
+            connectorConfig =
+                    connectorConfig.withValue(TOPIC, ConfigValueFactory.fromAnyRef(topic));
         }
         return super.mergeDatasourceConfig(
                 dataSourceInstanceConfig,

@@ -18,18 +18,20 @@
 package org.apache.seatunnel.app.domain.request.workspace;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import jakarta.validation.constraints.NotNull;
 
 @Schema(name = "WorkspaceReq", description = "workspace create request")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class WorkspaceReq {
-    @Schema(description = "workspace name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "workspace name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     @NotNull private String workspaceName;
 
     @Schema(description = "workspace description", implementation = String.class)

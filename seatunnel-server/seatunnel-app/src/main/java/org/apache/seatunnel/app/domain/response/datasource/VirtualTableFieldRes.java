@@ -30,13 +30,22 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class VirtualTableFieldRes {
 
-    @Schema(description = "field name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "field name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldName;
 
-    @Schema(description = "field type", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "field type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldType;
 
-    @Schema(description = "field length", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Boolean.class)
+    @Schema(
+            description = "field length",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Boolean.class)
     private Boolean nullable;
 
     @Schema(description = "field default value", implementation = String.class)

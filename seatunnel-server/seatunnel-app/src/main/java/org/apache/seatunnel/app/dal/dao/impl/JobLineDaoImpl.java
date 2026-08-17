@@ -24,7 +24,6 @@ import org.apache.seatunnel.app.dal.mapper.JobLineMapper;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-
 import jakarta.annotation.Resource;
 
 import java.util.List;

@@ -32,8 +32,9 @@ import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSw
 import org.apache.seatunnel.app.thirdparty.datasource.DataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
 
-import com.google.auto.service.AutoService;
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.auto.service.AutoService;
 
 import java.util.Arrays;
 import java.util.List;

@@ -32,7 +32,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 @RestController
@@ -51,10 +50,10 @@ public class JobController {
     }
 
     @PutMapping("/update/{jobVersionId}")
-    @Operation(
-            summary = "Update a job, all the existing ids should be passed in the request.")
+    @Operation(summary = "Update a job, all the existing ids should be passed in the request.")
     public Result<Void> updateJob(
-            @Parameter(description = "jobVersionId", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "jobVersionId", required = true) @PathVariable
+                    long jobVersionId,
             @RequestBody JobCreateReq jobCreateReq)
             throws JsonProcessingException {
         jobCRUDService.updateJob(jobVersionId, jobCreateReq);
@@ -64,7 +63,8 @@ public class JobController {
     @GetMapping("/get/{jobVersionId}")
     @Operation(summary = "Get a job detail.")
     public Result<JobRes> getJob(
-            @Parameter(description = "jobVersionId", required = true) @PathVariable long jobVersionId)
+            @Parameter(description = "jobVersionId", required = true) @PathVariable
+                    long jobVersionId)
             throws JsonProcessingException {
         JobRes jobRes = jobCRUDService.getJob(jobVersionId);
         return Result.success(jobRes);

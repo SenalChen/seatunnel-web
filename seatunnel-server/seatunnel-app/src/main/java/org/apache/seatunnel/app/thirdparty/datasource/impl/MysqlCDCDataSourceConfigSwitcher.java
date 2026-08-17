@@ -193,7 +193,9 @@ public class MysqlCDCDataSourceConfigSwitcher extends AbstractDataSourceConfigSw
                                                     if (table.contains(".")) {
                                                         tables.add(table);
                                                     } else {
-                                                        tables.add(getDatabaseAndTable(database, table));
+                                                        tables.add(
+                                                                getDatabaseAndTable(
+                                                                        database, table));
                                                     }
                                                 }));
         return tables;

@@ -18,19 +18,25 @@
 package org.apache.seatunnel.app.domain.request.script;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
 
 import java.util.Map;
 
 @Data
 @Schema(name = "update", description = "update script param request")
 public class UpdateScriptParamReq {
-    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     private Integer scriptId;
 
-    @Schema(description = "script params", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Map.class)
+    @Schema(
+            description = "script params",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Map.class)
     @NotEmpty
     private Map<String, String> params;
 }

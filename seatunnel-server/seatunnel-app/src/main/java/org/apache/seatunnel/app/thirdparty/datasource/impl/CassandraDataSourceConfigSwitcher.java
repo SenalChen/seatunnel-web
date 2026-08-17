@@ -32,8 +32,9 @@ import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSw
 import org.apache.seatunnel.app.thirdparty.datasource.DataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
 
-import com.google.auto.service.AutoService;
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.auto.service.AutoService;
 
 import java.util.Arrays;
 import java.util.List;
@@ -71,7 +72,15 @@ public class CassandraDataSourceConfigSwitcher extends AbstractDataSourceConfigS
             List<String> excludedKeys) {
         excludedKeys.addAll(
                 Arrays.asList(
-                        HOSTS, PORT, DATACENTER, LOCAL_DC, USERNAME, USER, PASSWORD, KEYSPACE, TABLE));
+                        HOSTS,
+                        PORT,
+                        DATACENTER,
+                        LOCAL_DC,
+                        USERNAME,
+                        USER,
+                        PASSWORD,
+                        KEYSPACE,
+                        TABLE));
         return super.filterOptionRule(
                 connectorName,
                 dataSourceOptionRule,
@@ -104,7 +113,8 @@ public class CassandraDataSourceConfigSwitcher extends AbstractDataSourceConfigS
                     connectorConfig.withValue(KEYSPACE, ConfigValueFactory.fromAnyRef(keyspace));
         }
         if (StringUtils.isNotBlank(table)) {
-            connectorConfig = connectorConfig.withValue(TABLE, ConfigValueFactory.fromAnyRef(table));
+            connectorConfig =
+                    connectorConfig.withValue(TABLE, ConfigValueFactory.fromAnyRef(table));
         }
         return super.mergeDatasourceConfig(
                 dataSourceInstanceConfig,

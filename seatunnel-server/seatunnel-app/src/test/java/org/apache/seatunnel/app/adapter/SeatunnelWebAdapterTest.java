@@ -34,7 +34,8 @@ public class SeatunnelWebAdapterTest {
     public void testSpringdocPathsAreExcludedFromAuthenticationInterceptor() {
         TestInterceptorRegistry registry = new TestInterceptorRegistry();
         new SeatunnelWebAdapter().addInterceptors(registry);
-        MappedInterceptor interceptor = (MappedInterceptor) registry.getRegisteredInterceptors().get(0);
+        MappedInterceptor interceptor =
+                (MappedInterceptor) registry.getRegisteredInterceptors().get(0);
 
         assertFalse(interceptor.matches(request("/v3/api-docs")));
         assertFalse(interceptor.matches(request("/v3/api-docs/swagger-config")));

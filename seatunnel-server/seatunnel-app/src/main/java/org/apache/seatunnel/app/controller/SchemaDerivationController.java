@@ -29,7 +29,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 @RestController
@@ -40,8 +39,10 @@ public class SchemaDerivationController {
 
     @PostMapping("/sql")
     Result<TableSchemaReq> SQLSchemaDerivation(
-            @Parameter(description = "job version id", required = true) @RequestParam long jobVersionId,
-            @Parameter(description = "inputPluginId", required = true) @RequestParam String inputPluginId,
+            @Parameter(description = "job version id", required = true) @RequestParam
+                    long jobVersionId,
+            @Parameter(description = "inputPluginId", required = true) @RequestParam
+                    String inputPluginId,
             @RequestBody SQL sql) {
         return Result.success(
                 schemaDerivationService.derivationSQL(jobVersionId, inputPluginId, sql));

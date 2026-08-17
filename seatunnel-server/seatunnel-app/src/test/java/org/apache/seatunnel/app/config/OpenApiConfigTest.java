@@ -19,10 +19,11 @@ package org.apache.seatunnel.app.config;
 
 import org.apache.seatunnel.app.domain.request.task.ExecuteReq;
 
+import org.junit.jupiter.api.Test;
+
 import io.swagger.v3.core.converter.ModelConverters;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
-import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Map;

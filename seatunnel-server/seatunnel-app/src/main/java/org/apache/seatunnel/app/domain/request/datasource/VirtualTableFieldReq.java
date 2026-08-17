@@ -24,7 +24,10 @@ import lombok.Data;
 @Schema(name = "Virtual Table Field Request", description = "create ")
 public class VirtualTableFieldReq {
 
-    @Schema(description = "field name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "field name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldName;
 
     @Schema(
@@ -49,7 +52,10 @@ public class VirtualTableFieldReq {
             example = "true")
     private Boolean primaryKey;
 
-    @Schema(description = "field comment", implementation = String.class, example = "this is a comment")
+    @Schema(
+            description = "field comment",
+            implementation = String.class,
+            example = "this is a comment")
     private String fieldComment;
 
     @Schema(description = "field extra", implementation = String.class, example = "this is a extra")

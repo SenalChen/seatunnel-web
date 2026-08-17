@@ -36,10 +36,16 @@ public class BaseScriptInfoRes {
     @Schema(description = "script type")
     private byte type;
 
-    @Schema(description = "script creator id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "script creator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer creatorId;
 
-    @Schema(description = "script mender id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "script mender id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer menderId;
 
     @Schema(description = "script create time", implementation = Date.class)

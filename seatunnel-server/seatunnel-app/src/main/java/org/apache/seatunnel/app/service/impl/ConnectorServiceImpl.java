@@ -40,9 +40,8 @@ import org.apache.seatunnel.server.common.SeatunnelException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import lombok.NonNull;
-
 import jakarta.annotation.Resource;
+import lombok.NonNull;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -303,8 +302,10 @@ public class ConnectorServiceImpl extends SeatunnelBaseServiceImpl implements IC
     private List<DataSourceInstance> getDataSourcesInstance(DataSourceInfo dataSourceInfo) {
 
         // dataSourceName DataSourceInstance
-        return datasourceService.queryDatasourceNameByPluginName(dataSourceInfo.getDatasourceName())
-                .entrySet().stream()
+        return datasourceService
+                .queryDatasourceNameByPluginName(dataSourceInfo.getDatasourceName())
+                .entrySet()
+                .stream()
                 .map(
                         en -> {
                             return new DataSourceInstance(

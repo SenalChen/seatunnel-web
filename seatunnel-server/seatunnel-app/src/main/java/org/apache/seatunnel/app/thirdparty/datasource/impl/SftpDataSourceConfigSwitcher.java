@@ -76,7 +76,6 @@ public class SftpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
     private static final String USER = "user";
     private static final String PASSWORD = "password";
 
-
     private static final String MULTI_TABLE_SINK_REPLICA = "multi_table_sink_replica";
     private static final String CUSTOM_FILENAME = "custom_filename";
     private static final String FILE_NAME_EXPRESSION = "file_name_expression";
@@ -84,14 +83,14 @@ public class SftpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
     private static final String HAVE_PARTITION = "have_partition";
     private static final String PARTITION_BY = "partition_by";
     private static final String PARTITION_DIR_EXPRESSION = "partition_dir_expression";
-    private static final String IS_PARTITION_FIELD_WRITE_IN_FILE = "is_partition_field_write_in_file";
+    private static final String IS_PARTITION_FIELD_WRITE_IN_FILE =
+            "is_partition_field_write_in_file";
     private static final String SINK_COLUMNS = "sink_columns";
     private static final String IS_ENABLE_TRANSACTION = "is_enable_transaction";
     private static final String SINGLE_FILE_MODE = "single_file_mode";
     private static final String BATCH_SIZE = "batch_size";
     private static final String CREATE_EMPTY_FILE = "create_empty_file_when_no_data";
     private static final String TMP_PATH = "tmp_path";
-
 
     private static final List<String> SOURCE_VIRTUAL_TABLE_CONFIG_KEYS =
             Arrays.asList(
@@ -224,8 +223,7 @@ public class SftpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
                 connectorConfig
                         .withValue(K_PATH, ConfigValueFactory.fromAnyRef(path))
                         .withValue(
-                                K_FILE_FORMAT_TYPE,
-                                ConfigValueFactory.fromAnyRef(fileFormatType));
+                                K_FILE_FORMAT_TYPE, ConfigValueFactory.fromAnyRef(fileFormatType));
         List<String> virtualTableConfigKeys =
                 PluginType.SOURCE.equals(pluginType)
                         ? SOURCE_VIRTUAL_TABLE_CONFIG_KEYS
@@ -253,8 +251,7 @@ public class SftpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
                 connectorConfig);
     }
 
-    private Config withOptionalValue(
-            Config config, Map<String, String> properties, String key) {
+    private Config withOptionalValue(Config config, Map<String, String> properties, String key) {
         String value = properties.get(key);
         if (StringUtils.isBlank(value)) {
             return config;

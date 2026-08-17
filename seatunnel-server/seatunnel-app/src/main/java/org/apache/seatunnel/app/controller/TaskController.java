@@ -54,7 +54,8 @@
 //    @PatchMapping("/{jobId}/recycle")
 //    @Operation(summary = "recycle job")
 //    Result<Void> recycle(
-//            @Parameter(description = "job id", required = true) @PathVariable(value = "jobId") Long
+//            @Parameter(description = "job id", required = true) @PathVariable(value = "jobId")
+// Long
 // jobId,
 //            @Hidden @UserId Integer operatorId) {
 //        final RecycleScriptReq req = new RecycleScriptReq();
@@ -70,7 +71,8 @@
 //    Result<PageInfo<JobSimpleInfoRes>> listJob(
 //            @Parameter(description = "job name") @RequestParam(required = false) String name,
 //            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
-//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize)
+// {
 //        final JobListReq req = new JobListReq();
 //        req.setName(name);
 //        req.setPageNo(pageNo);
@@ -85,7 +87,8 @@
 //            @Parameter(description = "job name", required = false) @RequestParam(required = false)
 //                    String name,
 //            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
-//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize)
+// {
 //        final InstanceListReq req = new InstanceListReq();
 //        req.setName(name);
 //        req.setPageNo(pageNo);
@@ -97,7 +100,8 @@
 //    @PostMapping("/{objectId}/execute")
 //    @Operation(summary = "execute script temporary")
 //    Result<InstanceSimpleInfoRes> tmpExecute(
-//            @Parameter(description = "object id", required = true) @PathVariable(value = "objectId")
+//            @Parameter(description = "object id", required = true) @PathVariable(value =
+// "objectId")
 //                    Long objectId,
 //            @RequestBody @NotNull ExecuteReq req,
 //            @Hidden @UserId Integer operatorId) {

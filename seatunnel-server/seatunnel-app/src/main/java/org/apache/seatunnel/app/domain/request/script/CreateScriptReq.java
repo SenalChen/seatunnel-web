@@ -18,17 +18,22 @@
 package org.apache.seatunnel.app.domain.request.script;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 @Data
 @Schema(name = "addEmptyScriptReq", description = "add a new empty script")
 public class CreateScriptReq {
-    @Schema(description = "script name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "script name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 
-    @Schema(description = "script type", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Byte.class)
+    @Schema(
+            description = "script type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Byte.class)
     @NotNull private Byte type;
 
     @Schema(
@@ -38,6 +43,9 @@ public class CreateScriptReq {
             hidden = true)
     @NotNull private Integer creatorId;
 
-    @Schema(description = "script content", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "script content",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String content;
 }

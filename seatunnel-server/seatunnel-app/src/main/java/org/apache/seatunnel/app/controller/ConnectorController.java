@@ -30,7 +30,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 import java.io.IOException;
@@ -72,7 +71,8 @@ public class ConnectorController {
     @GetMapping("/form")
     @Operation(summary = "get source connector form structure")
     public Result<String> getConnectorFormStructure(
-            @Parameter(description = "connector type", required = true) @RequestParam String connectorType,
+            @Parameter(description = "connector type", required = true) @RequestParam
+                    String connectorType,
             @Parameter(description = "connector name", required = true) @RequestParam
                     String connectorName) {
         return Result.success(

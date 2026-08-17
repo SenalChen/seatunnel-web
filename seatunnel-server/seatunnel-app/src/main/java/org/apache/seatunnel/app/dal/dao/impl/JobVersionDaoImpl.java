@@ -24,7 +24,6 @@ import org.apache.seatunnel.app.dal.mapper.JobVersionMapper;
 import org.springframework.stereotype.Repository;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-
 import jakarta.annotation.Resource;
 
 import java.util.List;

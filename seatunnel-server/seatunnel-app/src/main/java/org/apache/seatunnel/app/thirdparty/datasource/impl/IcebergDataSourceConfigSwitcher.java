@@ -32,8 +32,9 @@ import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSw
 import org.apache.seatunnel.app.thirdparty.datasource.DataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
 
-import com.google.auto.service.AutoService;
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.auto.service.AutoService;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -55,8 +56,10 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
     private static final String ICEBERG_CATALOG_CONFIG = "iceberg.catalog.config";
     private static final String DATA_SAVE_MODE = "data_save_mode";
     private static final String CASE_SENSITIVE = "case_sensitive";
-    private static final String ICEBERG_TABLE_UPSERT_MODE_ENABLED = "iceberg.table.upsert-mode-enabled";
-    private static final String ICEBERG_TABLE_SCHEMA_EVOLUTION_ENABLED = "iceberg.table.schema-evolution-enabled";
+    private static final String ICEBERG_TABLE_UPSERT_MODE_ENABLED =
+            "iceberg.table.upsert-mode-enabled";
+    private static final String ICEBERG_TABLE_SCHEMA_EVOLUTION_ENABLED =
+            "iceberg.table.schema-evolution-enabled";
     private static final String AWS_REGION = "aws.region";
     private static final String CLIENT_REGION = "client.region";
     private static final String S3_ACCESS_KEY_ID = "s3.access-key-id";
@@ -67,7 +70,8 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
     private static final String REGION = "region";
     private static final String S3_PATH_STYLE_ACCESS = "s3.path-style-access";
     private static final String S3_REMOTE_SIGNING_ENABLED = "s3.remote-signing-enabled";
-    private static final String CLIENT_POOL_CACHE_EVICTION_INTERVAL_MS = "client.pool.cache-eviction-interval-ms";
+    private static final String CLIENT_POOL_CACHE_EVICTION_INTERVAL_MS =
+            "client.pool.cache-eviction-interval-ms";
     private static final List<String> CATALOG_CONNECTION_OPTIONS =
             Arrays.asList(
                     CATALOG_NAME,
@@ -186,16 +190,20 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
             connectorConfig = removeOptions(connectorConfig, SOURCE_ONLY_OPTIONS);
             connectorConfig = connectorConfig.withoutPath(DATA_SAVE_MODE);
             if (businessMode.equals(BusinessMode.DATA_REPLICA)) {
-                connectorConfig = connectorConfig.withValue(
-                                ICEBERG_TABLE_UPSERT_MODE_ENABLED,
-                                ConfigValueFactory.fromAnyRef("true"))
-                        .withValue(
-                                ICEBERG_TABLE_SCHEMA_EVOLUTION_ENABLED,
-                                ConfigValueFactory.fromAnyRef("true"))
-                        .withValue(CASE_SENSITIVE, ConfigValueFactory.fromAnyRef("true"));
+                connectorConfig =
+                        connectorConfig
+                                .withValue(
+                                        ICEBERG_TABLE_UPSERT_MODE_ENABLED,
+                                        ConfigValueFactory.fromAnyRef("true"))
+                                .withValue(
+                                        ICEBERG_TABLE_SCHEMA_EVOLUTION_ENABLED,
+                                        ConfigValueFactory.fromAnyRef("true"))
+                                .withValue(CASE_SENSITIVE, ConfigValueFactory.fromAnyRef("true"));
                 // 显式输出table_name，不需要指定table
                 if (StringUtils.isBlank(table)) {
-                    connectorConfig = connectorConfig.withValue(TABLE, ConfigValueFactory.fromAnyRef("\\${table_name}"));
+                    connectorConfig =
+                            connectorConfig.withValue(
+                                    TABLE, ConfigValueFactory.fromAnyRef("\\${table_name}"));
                 }
             }
         }
@@ -203,7 +211,7 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
         if (PluginType.SOURCE.equals(pluginType) || PluginType.SINK.equals(pluginType)) {
             if (StringUtils.isNotBlank(namespace)
                     && (!hasPath(connectorConfig, NAMESPACE)
-                    || "default".equals(getString(connectorConfig, NAMESPACE)))) {
+                            || "default".equals(getString(connectorConfig, NAMESPACE)))) {
                 connectorConfig =
                         connectorConfig.withValue(
                                 NAMESPACE, ConfigValueFactory.fromAnyRef(namespace));
@@ -242,7 +250,8 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
         return datasourceProperties == null ? null : datasourceProperties.get(NAMESPACE);
     }
 
-    private String resolveTable(DataSourceOption dataSourceOption, VirtualTableDetailRes virtualTableDetail) {
+    private String resolveTable(
+            DataSourceOption dataSourceOption, VirtualTableDetailRes virtualTableDetail) {
         if (dataSourceOption != null
                 && dataSourceOption.getTables() != null
                 && !dataSourceOption.getTables().isEmpty()
@@ -280,14 +289,13 @@ public class IcebergDataSourceConfigSwitcher extends AbstractDataSourceConfigSwi
         putIfExists(dataSourceInstanceConfig, catalogConfig, S3_ENDPOINT);
         putIfExists(dataSourceInstanceConfig, catalogConfig, S3_PATH_STYLE_ACCESS);
         putIfExists(dataSourceInstanceConfig, catalogConfig, S3_REMOTE_SIGNING_ENABLED);
-        putIfExists(dataSourceInstanceConfig, catalogConfig, CLIENT_POOL_CACHE_EVICTION_INTERVAL_MS);
-
+        putIfExists(
+                dataSourceInstanceConfig, catalogConfig, CLIENT_POOL_CACHE_EVICTION_INTERVAL_MS);
 
         if (!catalogConfig.isEmpty()) {
             connectorConfig =
                     connectorConfig.withValue(
-                            ICEBERG_CATALOG_CONFIG,
-                            ConfigValueFactory.fromMap(catalogConfig));
+                            ICEBERG_CATALOG_CONFIG, ConfigValueFactory.fromMap(catalogConfig));
         }
         if (hasPath(dataSourceInstanceConfig, CATALOG_NAME)) {
             connectorConfig =

@@ -18,28 +18,44 @@
 package org.apache.seatunnel.app.domain.request.task;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
 
 import java.util.Date;
 import java.util.Map;
 
 @Data
 public class ExecuteReq {
-    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     private Long objectId;
 
-    @Schema(description = "object type", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "object type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer objectType;
 
-    @Schema(description = "execute content", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "execute content",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String content;
 
-    @Schema(description = "operator id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
+    @Schema(
+            description = "operator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     private Integer operatorId;
 
-    @Schema(description = "script params", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Map.class)
+    @Schema(
+            description = "script params",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Map.class)
     @NotEmpty
     private Map<String, Object> params;
 
@@ -56,9 +72,6 @@ public class ExecuteReq {
     @Schema(description = "end time", implementation = Date.class, hidden = true)
     private Date endTime = new Date();
 
-    @Schema(
-            description = "parallelism number",
-            implementation = Integer.class,
-            hidden = true)
+    @Schema(description = "parallelism number", implementation = Integer.class, hidden = true)
     private Integer parallelismNum = 1;
 }

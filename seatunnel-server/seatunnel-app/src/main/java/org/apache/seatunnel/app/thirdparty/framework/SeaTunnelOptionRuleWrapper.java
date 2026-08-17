@@ -80,6 +80,11 @@ public class SeaTunnelOptionRuleWrapper {
         List<AbstractFormOption> optionFormOptions = wrapperOptionOptions(name, optionList, locale);
         List<AbstractFormOption> requiredFormOptions =
                 wrapperRequiredOptions(name, requiredList, locale);
+        Set<String> formFields =
+                requiredFormOptions.stream()
+                        .map(AbstractFormOption::getField)
+                        .collect(Collectors.toSet());
+        optionFormOptions.removeIf(formOption -> !formFields.add(formOption.getField()));
 
         FormStructureBuilder formStructureBuilder = FormStructure.builder().name(name);
 

@@ -25,7 +25,10 @@ import lombok.Data;
 @Data
 @Schema(name = "JobDefinition Request", description = "job info")
 public class JobReq {
-    @Schema(description = "job name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "job name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 
     @Schema(description = "job description", implementation = String.class)

@@ -18,13 +18,16 @@
 package org.apache.seatunnel.app.domain.request.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 @Schema(name = "updateUserReq", description = "update an exists user request")
 @Data
 public class UpdateUserReq extends BaseUserReq {
-    @Schema(description = "user id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
+    @Schema(
+            description = "user id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     @NotNull private Integer userId;
 }

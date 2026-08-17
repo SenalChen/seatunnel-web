@@ -18,16 +18,21 @@
 package org.apache.seatunnel.app.domain.request.task;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 @Data
 @Schema(name = "recycleScriptReq", description = "recycle script")
 public class RecycleScriptReq {
-    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private long jobId;
 
-    @Schema(description = "operator id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "operator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private int operatorId;
 }

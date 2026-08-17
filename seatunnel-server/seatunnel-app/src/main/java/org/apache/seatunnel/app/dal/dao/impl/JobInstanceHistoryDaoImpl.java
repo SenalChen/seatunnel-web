@@ -24,7 +24,6 @@ import org.apache.seatunnel.app.dal.mapper.JobInstanceHistoryMapper;
 import org.springframework.stereotype.Repository;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-
 import jakarta.annotation.Resource;
 
 import static org.apache.seatunnel.app.utils.ServletUtils.getCurrentWorkspaceId;

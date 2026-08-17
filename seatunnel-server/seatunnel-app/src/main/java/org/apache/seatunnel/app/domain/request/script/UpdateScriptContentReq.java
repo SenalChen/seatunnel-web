@@ -18,18 +18,24 @@
 package org.apache.seatunnel.app.domain.request.script;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
 @Data
 @Schema(name = "updateScriptContentReq", description = "update an exist script content request")
 public class UpdateScriptContentReq {
-    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class, hidden = true)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     private Integer scriptId;
 
-    @Schema(description = "script id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = Integer.class)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotBlank
     private String content;
 

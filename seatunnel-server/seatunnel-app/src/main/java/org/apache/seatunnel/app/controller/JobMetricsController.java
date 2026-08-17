@@ -34,13 +34,14 @@ import org.springframework.web.bind.annotation.RestController;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 import java.io.IOException;
 import java.util.List;
 
-/** @Description @ClassName JobMetricsController @Author zhang @Date 2023/7/6 18:30 */
+/**
+ * @Description @ClassName JobMetricsController @Author zhang @Date 2023/7/6 18:30
+ */
 @RequestMapping("/seatunnel/api/v1/job/metrics")
 @RestController
 public class JobMetricsController {
@@ -50,7 +51,8 @@ public class JobMetricsController {
     @GetMapping("/detail")
     @Operation(summary = "get the job pipeline detail metrics")
     public Result<List<JobPipelineDetailMetricsRes>> detail(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws IOException {
 
         return Result.success(jobMetricsService.getJobPipelineDetailMetricsRes(jobInstanceId));
@@ -59,7 +61,8 @@ public class JobMetricsController {
     @GetMapping("/dag")
     @Operation(summary = "get the job pipeline dag")
     public Result<JobDAG> getJobDAG(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws JsonProcessingException {
         return Result.success(jobMetricsService.getJobDAG(jobInstanceId));
     }
@@ -67,7 +70,8 @@ public class JobMetricsController {
     @GetMapping("/summary")
     @Operation(summary = "get the job pipeline summary metrics")
     public Result<List<JobPipelineSummaryMetricsRes>> summary(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws IOException {
         return Result.success(jobMetricsService.getJobPipelineSummaryMetrics(jobInstanceId));
     }

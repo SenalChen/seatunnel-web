@@ -97,7 +97,8 @@ public class HttpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
         }
         connectorConfig =
                 connectorConfig.withValue(
-                        SCHEMA, SchemaGenerator.generate(virtualTableDetail, selectTableFields).root());
+                        SCHEMA,
+                        SchemaGenerator.generate(virtualTableDetail, selectTableFields).root());
         return super.mergeDatasourceConfig(
                 dataSourceInstanceConfig,
                 virtualTableDetail,
@@ -136,7 +137,8 @@ public class HttpDataSourceConfigSwitcher extends AbstractDataSourceConfigSwitch
                 VirtualTableFieldRes field =
                         checkNotNull(
                                 fieldTypeMap.get(fieldName),
-                                String.format("Cannot find the field: %s from virtual table", fieldName));
+                                String.format(
+                                        "Cannot find the field: %s from virtual table", fieldName));
                 fields =
                         fields.withValue(
                                 fieldName, ConfigValueFactory.fromAnyRef(field.getFieldType()));

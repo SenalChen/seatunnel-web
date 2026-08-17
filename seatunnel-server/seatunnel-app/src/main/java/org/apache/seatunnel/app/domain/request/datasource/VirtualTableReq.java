@@ -27,13 +27,22 @@ import java.util.Map;
 @Schema(name = "VirtualTable Request", description = "virtual table info")
 public class VirtualTableReq {
 
-    @Schema(description = "datasource id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "datasource id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String datasourceId;
 
-    @Schema(description = "database name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "database name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String databaseName;
 
-    @Schema(description = "table name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "table name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String tableName;
 
     @Schema(description = "table description", implementation = String.class)

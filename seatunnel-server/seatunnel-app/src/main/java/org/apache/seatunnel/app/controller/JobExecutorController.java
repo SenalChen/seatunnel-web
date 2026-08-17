@@ -38,9 +38,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import lombok.extern.slf4j.Slf4j;
-
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 
@@ -65,7 +64,8 @@ public class JobExecutorController {
     @GetMapping("/resource")
     @Operation(summary = "get the resource for job executor")
     public Result<JobExecutorRes> resource(
-            @Parameter(description = "Job define id", required = true) @RequestParam Long jobDefineId)
+            @Parameter(description = "Job define id", required = true) @RequestParam
+                    Long jobDefineId)
             throws IOException {
         try {
             JobExecutorRes executeResource =
@@ -79,34 +79,39 @@ public class JobExecutorController {
 
     @GetMapping("/pause")
     public Result<Void> jobPause(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId) {
         return jobExecutorService.jobPause(jobInstanceId);
     }
 
     @GetMapping("/restore")
     public Result<Void> jobRestore(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId) {
         return jobExecutorService.jobStore(jobInstanceId);
     }
 
     @GetMapping("/status")
     @Operation(summary = "get job execution status")
     Result<JobExecutionStatus> getJobExecutionStatus(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId) {
         return taskInstanceService.getJobExecutionStatus(jobInstanceId);
     }
 
     @GetMapping("/detail")
     @Operation(summary = "get job execution status and some more details")
     Result<SeaTunnelJobInstanceDto> getJobExecutionDetail(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId) {
         return taskInstanceService.getJobExecutionDetail(jobInstanceId);
     }
 
     @DeleteMapping("/delete")
     @Operation(summary = "Deletes given job instance id")
     Result<Void> deleteJobInstance(
-            @Parameter(description = "jobInstanceId", required = true) @RequestParam Long jobInstanceId) {
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId) {
         return taskInstanceService.deleteJobInstanceById(jobInstanceId);
     }
 }

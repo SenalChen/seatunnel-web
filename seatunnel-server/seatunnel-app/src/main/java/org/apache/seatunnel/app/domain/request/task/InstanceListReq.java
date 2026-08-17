@@ -25,6 +25,9 @@ import lombok.Data;
 @Data
 @Schema(name = "listInstanceReq", description = "list instance")
 public class InstanceListReq extends BasePageReq {
-    @Schema(description = "instance name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "instance name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 }

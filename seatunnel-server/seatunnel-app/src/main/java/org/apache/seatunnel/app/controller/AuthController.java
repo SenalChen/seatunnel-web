@@ -25,11 +25,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.Operation;
-
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
 
@@ -42,8 +41,14 @@ public class AuthController {
     @GetMapping("/userRole")
     @Operation(summary = "check relation between user and role")
     @Parameters({
-        @Parameter(name = "username", description = "user name", schema = @Schema(implementation = String.class)),
-        @Parameter(name = "roleName", description = "role name", schema = @Schema(implementation = String.class)),
+        @Parameter(
+                name = "username",
+                description = "user name",
+                schema = @Schema(implementation = String.class)),
+        @Parameter(
+                name = "roleName",
+                description = "role name",
+                schema = @Schema(implementation = String.class)),
     })
     public Result<Boolean> userRole(
             @RequestParam("username") @NotNull String username,

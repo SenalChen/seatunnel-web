@@ -83,10 +83,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import jakarta.annotation.Resource;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
-
-import jakarta.annotation.Resource;
 
 import java.io.IOException;
 import java.util.ArrayList;

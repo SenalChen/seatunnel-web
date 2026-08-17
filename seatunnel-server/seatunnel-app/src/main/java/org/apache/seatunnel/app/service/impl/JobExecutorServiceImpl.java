@@ -47,10 +47,9 @@ import org.springframework.core.task.AsyncTaskExecutor;
 import org.springframework.stereotype.Service;
 
 import com.hazelcast.client.config.ClientConfig;
+import jakarta.annotation.Resource;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
-
-import jakarta.annotation.Resource;
 
 import java.io.BufferedWriter;
 import java.io.File;

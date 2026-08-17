@@ -29,22 +29,40 @@ import java.util.Map;
 @Schema(name = "VirtualTable Detail Response", description = "virtual table detail info")
 public class VirtualTableDetailRes extends BaseInfo {
 
-    @Schema(description = "table id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "table id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String tableId;
 
-    @Schema(description = "datasource id", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "datasource id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String datasourceId;
 
-    @Schema(description = "datasource name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "datasource name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String datasourceName;
 
-    @Schema(description = "database name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "database name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String databaseName;
 
-    @Schema(description = "plugin name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "plugin name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String pluginName;
 
-    @Schema(description = "table name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "table name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String tableName;
 
     @Schema(description = "table description", implementation = String.class)

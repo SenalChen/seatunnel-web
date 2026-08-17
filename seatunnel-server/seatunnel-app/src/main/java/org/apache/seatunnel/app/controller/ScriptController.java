@@ -68,7 +68,8 @@
 //    @PutMapping("/{scriptId}/content")
 //    @Operation(summary = "update script")
 //    public Result<Void> updateScriptContent(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId,
 //            @RequestBody @NotNull UpdateScriptContentReq req,
 //            @Hidden @UserId Integer operatorId) {
@@ -82,7 +83,8 @@
 //    @DeleteMapping("/{scriptId}")
 //    @Operation(summary = "delete script")
 //    public Result<Void> delete(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId) {
 //        iScriptService.delete(scriptId);
 //        return Result.success();
@@ -94,7 +96,8 @@
 //            @Parameter(description = "script name") @RequestParam(required = false) String name,
 //            @Parameter(description = "script status") @RequestParam(required = false) Byte status,
 //            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
-//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize)
+// {
 //
 //        final ScriptListReq req = new ScriptListReq();
 //        req.setName(name);
@@ -107,14 +110,16 @@
 //    @GetMapping("/{scriptId}/content")
 //    @Operation(summary = "fetch script content")
 //    public Result<String> fetchScriptContent(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.fetchScriptContent(scriptId));
 //    }
 //
 //    @GetMapping("/{scriptId}")
 //    public Result<ScriptFullInfoRes> detail(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.detail(scriptId));
 //    }
@@ -122,7 +127,8 @@
 //    @PutMapping("/{scriptId}/param")
 //    @Operation(summary = "update script param")
 //    public Result<Void> updateScriptParam(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId,
 //            @RequestBody @NotNull UpdateScriptParamReq updateScriptParamReq) {
 //        updateScriptParamReq.setScriptId(scriptId);
@@ -133,7 +139,8 @@
 //    @GetMapping("/{scriptId}/param")
 //    @Operation(summary = "fetch script param")
 //    public Result<List<ScriptParamRes>> fetchScriptParam(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId) {
 //        return Result.success(iScriptService.fetchScriptParam(scriptId));
 //    }
@@ -141,7 +148,8 @@
 //    @PatchMapping("/{scriptId}/publish")
 //    @Operation(summary = "publish script")
 //    public Result<Void> publish(
-//            @Parameter(description = "script id", required = true) @PathVariable(value = "scriptId")
+//            @Parameter(description = "script id", required = true) @PathVariable(value =
+// "scriptId")
 //                    Integer scriptId,
 //            @Hidden @UserId Integer operatorId) {
 //

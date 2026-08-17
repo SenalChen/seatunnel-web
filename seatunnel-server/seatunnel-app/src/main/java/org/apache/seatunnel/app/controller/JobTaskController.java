@@ -35,7 +35,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-
 import jakarta.annotation.Resource;
 
 @RestController
@@ -47,7 +46,8 @@ public class JobTaskController {
     @PostMapping("/dag/{jobVersionId}")
     @Operation(summary = "save job dag")
     Result<JobTaskCheckRes> saveJobDAG(
-            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "job version id", required = true) @PathVariable
+                    long jobVersionId,
             @Parameter(description = "task info", required = true) @RequestBody JobDAG jobDAG) {
         return Result.success(jobTaskService.saveJobDAG(jobVersionId, jobDAG));
     }
@@ -55,14 +55,16 @@ public class JobTaskController {
     @GetMapping("/{jobVersionId}")
     @Operation(summary = "get job task and dag info")
     Result<JobTaskInfo> getJob(
-            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId) {
+            @Parameter(description = "job version id", required = true) @PathVariable
+                    long jobVersionId) {
         return Result.success(jobTaskService.getTaskConfig(jobVersionId));
     }
 
     @PostMapping("/task/{jobVersionId}")
     @Operation(summary = "save or update single task")
     Result<Void> saveSingleTask(
-            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
+            @Parameter(description = "job version id", required = true) @PathVariable
+                    long jobVersionId,
             @Parameter(description = "task info", required = true) @RequestBody
                     PluginConfig pluginConfig) {
         jobTaskService.saveSingleTask(jobVersionId, pluginConfig);
@@ -72,16 +74,20 @@ public class JobTaskController {
     @GetMapping("/task/{jobVersionId}")
     @Operation(summary = "get single task")
     Result<PluginConfig> getSingleTask(
-            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
-            @Parameter(description = "task plugin id", required = true) @RequestParam String pluginId) {
+            @Parameter(description = "job version id", required = true) @PathVariable
+                    long jobVersionId,
+            @Parameter(description = "task plugin id", required = true) @RequestParam
+                    String pluginId) {
         return Result.success(jobTaskService.getSingleTask(jobVersionId, pluginId));
     }
 
     @DeleteMapping("/task/{jobVersionId}")
     @Operation(summary = "delete single task")
     Result<Void> deleteSingleTask(
-            @Parameter(description = "job version id", required = true) @PathVariable long jobVersionId,
-            @Parameter(description = "task plugin id", required = true) @RequestParam String pluginId) {
+            @Parameter(description = "job version id", required = true) @PathVariable
+                    long jobVersionId,
+            @Parameter(description = "task plugin id", required = true) @RequestParam
+                    String pluginId) {
         jobTaskService.deleteSingleTask(jobVersionId, pluginId);
         return Result.success();
     }

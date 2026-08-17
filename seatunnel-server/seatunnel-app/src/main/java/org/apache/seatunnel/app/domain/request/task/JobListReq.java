@@ -25,6 +25,9 @@ import lombok.Data;
 @Data
 @Schema(name = "listJobReq", description = "list job")
 public class JobListReq extends BasePageReq {
-    @Schema(description = "job name", requiredMode = Schema.RequiredMode.REQUIRED, implementation = String.class)
+    @Schema(
+            description = "job name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 }

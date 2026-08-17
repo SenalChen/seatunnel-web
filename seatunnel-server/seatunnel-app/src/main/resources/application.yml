@@ -58,6 +58,7 @@ jwt:
 seatunnel-web:
   engine:
     home: ${SEATUNNEL_HOME}
+    cluster-connection-check-enabled: false
   base-directory: ${ST_WEB_BASEDIR_PATH}
   logs:
     path: logs

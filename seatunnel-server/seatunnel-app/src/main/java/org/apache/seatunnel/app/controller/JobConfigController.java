@@ -29,10 +29,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-
-import javax.annotation.Resource;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import jakarta.annotation.Resource;
 
 @RestController
 @RequestMapping("/seatunnel/api/v1/job/config")
@@ -41,19 +40,21 @@ public class JobConfigController {
     @Resource private IJobConfigService jobConfigService;
 
     @PutMapping("/{jobVersionId}")
-    @ApiOperation(value = "update job config", httpMethod = "PUT")
+    @Operation(summary = "update job config")
     Result<Void> updateJobConfig(
-            @ApiParam(value = "jobVersionId", required = true) @PathVariable long jobVersionId,
-            @ApiParam(value = "jobConfig", required = true) @RequestBody JobConfig jobConfig)
+            @Parameter(description = "jobVersionId", required = true) @PathVariable
+                    long jobVersionId,
+            @Parameter(description = "jobConfig", required = true) @RequestBody JobConfig jobConfig)
             throws JsonProcessingException {
         jobConfigService.updateJobConfig(jobVersionId, jobConfig, false);
         return Result.success();
     }
 
     @GetMapping("/{jobVersionId}")
-    @ApiOperation(value = "get job config", httpMethod = "GET")
+    @Operation(summary = "get job config")
     Result<JobConfigRes> getJobConfig(
-            @ApiParam(value = "jobVersionId", required = true) @PathVariable long jobVersionId)
+            @Parameter(description = "jobVersionId", required = true) @PathVariable
+                    long jobVersionId)
             throws JsonProcessingException {
         return Result.success(jobConfigService.getJobConfig(jobVersionId, false));
     }

@@ -22,7 +22,7 @@ Click it if your want to know more about our design. 👉🏻[Design](https://gi
 
 | SeaTunnel Web Version | SeaTunnel Version | Doc                                                                          |
 |-----------------------|-------------------|------------------------------------------------------------------------------|
-| 1.0.3-SNAPSHOT        | 2.3.11            | [Docs](https://github.com/apache/seatunnel-web/blob/main/README.md)          |
+| 1.0.3-SNAPSHOT        | 2.3.13            | [Docs](https://github.com/apache/seatunnel-web/blob/main/README.md)          |
 | 1.0.2                 | 2.3.8             | [Docs](https://github.com/apache/seatunnel-web/blob/1.0.2-release/README.md) |
 | 1.0.1                 | 2.3.3             | [Docs](https://github.com/apache/seatunnel-web/blob/1.0.1-release/README.md) |
 | 1.0.0                 | 2.3.3             | [Docs](https://github.com/apache/seatunnel-web/blob/1.0.0-release/README.md) |
@@ -30,6 +30,8 @@ Click it if your want to know more about our design. 👉🏻[Design](https://gi
 ## How to start
 
 Notice: Some details please refer to the docs/QuickStart.md
+
+Prerequisites: JDK 17 and Maven 3.6.3 or later. SeaTunnel Web 1.0.3-SNAPSHOT uses SeaTunnel Engine 2.3.13.
 
 ### 1 Preparing the Apache SeaTunnel environment
 
@@ -46,22 +48,21 @@ If you want to deploy and run SeaTunnel Web, Please turn to [3 Run SeaTunnel Web
 #### 2.1 Install SeaTunnel Zeta Engine Server
 You have two ways to get the SeaTunnel installer package. Build from source code or download from the SeaTunnel website.
 
-**The SeaTunnel version used here is only for writing this document to show you the process used, and does not necessarily represent the correct version. SeaTunnel Web and SeaTunnel Engine have strict version dependencies, and you can confirm the specific version mapping through xxx. Now only support build SeaTunnel Web and Seatunnel Zeta Engine in local, Because it is necessary to ensure that the seatunnel-api in SeaTunnel Web and the version in SeaTunnel Zeta Engine are the same.**
+**SeaTunnel Web 1.0.3-SNAPSHOT supports SeaTunnel Engine 2.3.13. The `seatunnel-api` version in SeaTunnel Web must match the Engine version.**
 
 ##### 2.1.1 Build from source code and deploy
 * Get the source package from https://seatunnel.apache.org/download or https://github.com/apache/seatunnel.git
 * Please follow [Build SeaTunnel From Source Code](https://seatunnel.apache.org/docs/start-v2/locally/deployment#build-seatunnel-from-source-code) to build the SeaTunnel. 
-* After building, it is necessary to set an environment variable `ST_WEB_BASEDIR_PATH` to represent the location of the data source shade package. A custom class loader will be used to load the data source shade package based on this. For example: `ST_WEB_BASEDIR_PATH=/seatunnel-web-dist/target/apache-seatunnel-web-1.0.3-SNAPSHOT/`
-* Then you can get the installer package in `${Your_code_dir}/seatunnel-dist/target`, For example:`apache-seatunnel-2.3.11-bin.tar.gz`
-* Run `tar -zxvf apache-seatunnel-2.3.11-bin.tar.gz` to unzip the installer package.
-* Run `cd apache-seatunnel-2.3.11 & sh bin/seatunnel-cluster.sh -d` to run the SeaTunnel Zeta Engine Server.
+* Then you can get the installer package in `${Your_code_dir}/seatunnel-dist/target`, For example:`apache-seatunnel-2.3.13-bin.tar.gz`
+* Run `tar -zxvf apache-seatunnel-2.3.13-bin.tar.gz` to unzip the installer package.
+* Run `cd apache-seatunnel-2.3.13 & sh bin/seatunnel-cluster.sh -d` to run the SeaTunnel Zeta Engine Server.
 * Please confirm that port 5801 is being monitored by the SeaTunnelServer process. 
 
 ##### 2.1.2 Download installer package and deploy
 The other way to install SeaTunnel Zeta Engine Server is download the installer package from https://seatunnel.apache.org/download and deploy.
 
 * Download and install connector plugin(Some third-party dependency packages will also be automatically downloaded and installed during this process, such as hadoop jar). You can get the step from https://seatunnel.apache.org/docs/start-v2/locally/deployment.
-* Run `cd apache-seatunnel-2.3.11 & sh bin/seatunnel-cluster.sh -d` to run the SeaTunnel Zeta Engine Server.
+* Run `cd apache-seatunnel-2.3.13 & sh bin/seatunnel-cluster.sh -d` to run the SeaTunnel Zeta Engine Server.
 
 #### 2.2 Init database 
 
@@ -83,17 +84,11 @@ sh build.sh code
 
 #### 2.4 Config application and Run SeaTunnel Web Backend Server
 
-1. Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml` Fill in the database connection information
-  ![img.png](docs/images/application_config.png)
-2. Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml`, add `jwt.secretKey` value. Eg: https://github.com/apache/seatunnel(Notice that cannot be too short).
-3. Copy `apache-seatunnel-2.3.11/connectors/plugin-mapping.properties` file to `seatunnel-web/seatunnel-server/seatunnel-app/src/main/resources` dir.
-4. Run `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java` If there are no errors reported, the seatunnel web backend service is successfully started. Notice that, you must set `-DSEATUNNEL_HOME=${your_seatunnel_install_path}` like this:
-
-![img.png](docs/images/idea_st_home.png)
-
-Because the data source plugin is dynamically loaded, it is necessary to set relevant environment variables:
-
-![img.png](docs/images/st_web_basedir_path.png)
+1. From the project root, copy `.env.example` to `.env` and fill in `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET_KEY`, `SEATUNNEL_HOME`, and `ST_WEB_BASEDIR_PATH`. Do not put MySQL credentials or the JWT secret in `application.yml`.
+2. On Windows, use forward slashes in `.env` paths, for example `C:/apps/apache-seatunnel-2.3.13`.
+3. Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` to `seatunnel-server/seatunnel-app/src/main/resources`.
+4. Keep the working directory at the project root and run `seatunnel-server/seatunnel-app/src/main/java/org/apache/seatunnel/app/SeatunnelApplication.java`. The application loads the root `.env`; separate IDEA VM options or environment-variable configuration are not required.
+5. Open Swagger UI at `http://localhost:8801/swagger-ui.html`.
 
 #### 2.3 Run SeaTunnel Web Front End
 
@@ -122,26 +117,26 @@ To run SeaTunnel Web on the server, you need to first have a SeaTunnel Zeta Engi
 
 You have two ways to get the SeaTunnel installer package. Build from source code or download from the SeaTunnel website.
 
-**The SeaTunnel version used here is only for writing this document to show you the process used, and does not necessarily represent the correct version. SeaTunnel Web and SeaTunnel Engine have strict version dependencies, and you can confirm the specific version mapping through xxx**
+**SeaTunnel Web 1.0.3-SNAPSHOT supports SeaTunnel Engine 2.3.13. The client and server installations must use this matching version.**
 
 ##### 3.1.1 Build from source code
 * Get the source package from https://seatunnel.apache.org/download or https://github.com/apache/seatunnel.git
 * Build installer package use maven command `./mvnw -U -T 1C clean install -DskipTests -D"maven.test.skip"=true -D"maven.javadoc.skip"=true -D"checkstyle.skip"=true -D"license.skipAddThirdParty" `
-* Then you can get the installer package in `${Your_code_dir}/seatunnel-dist/target`, For example:`apache-seatunnel-2.3.11-bin.tar.gz`
+* Then you can get the installer package in `${Your_code_dir}/seatunnel-dist/target`, For example:`apache-seatunnel-2.3.13-bin.tar.gz`
 
 ##### 3.1.2 Download installer package
 The other way to get SeaTunnel Zeta Engine Server installer package is download the installer package from https://seatunnel.apache.org/download and install plugins online.
 
 * Download and install connector plugin(Some third-party dependency packages will also be automatically downloaded and installed during this process, such as hadoop jar). You can get the step from https://seatunnel.apache.org/docs/start-v2/locally/deployment.
-* After completing the previous step, you will receive an installation package that can be used to install SeaTunnel Zeta Engine Server on the server. Run `tar -zcvf apache-seatunnel-2.3.11-bin.tar.gz apache-seatunnel-2.3.11` 
+* After completing the previous step, you will receive an installation package that can be used to install SeaTunnel Zeta Engine Server on the server. Run `tar -zcvf apache-seatunnel-2.3.13-bin.tar.gz apache-seatunnel-2.3.13`
 
 ##### 3.1.3 Deploy SeaTunnel Zeta Server
-After 3.1.1 or 3.1.2 you can get an installer package `apache-seatunnel-2.3.11-bin.tar.gz`, Then you can copy it to you server node and deploy reference https://seatunnel.apache.org/docs/seatunnel-engine/deployment.
+After 3.1.1 or 3.1.2 you can get an installer package `apache-seatunnel-2.3.13-bin.tar.gz`, Then you can copy it to you server node and deploy reference https://seatunnel.apache.org/docs/seatunnel-engine/deployment.
 
 ##### 3.1.4 Deploy SeaTunnel Zeta Client In SeaTunnel Web Run Node
 If you use SeaTunnel Web, you need deploy a SeaTunnel Zeta Client in the SeaTunnel Web run Node. **If you run SeaTunnel Zeta Server and SeaTunnel Web in same node, you can skip this step**.
 
-* Copy `apache-seatunnel-2.3.11-bin.tar.gz` to the SeaTunnel Web node and unzip it **in the same path of SeaTunnel Zeta Server node**.
+* Copy `apache-seatunnel-2.3.13-bin.tar.gz` to the SeaTunnel Web node and unzip it **in the same path of SeaTunnel Zeta Server node**.
 * Set `SEATUNNEL_HOME` to environment variable like SeaTunnel Zeta Server node.
 * Config `hazelcast-client.yaml` reference https://seatunnel.apache.org/docs/seatunnel-engine/deployment#6-config-seatunnel-engine-client
 * Run `$SEATUNNEL_HOME/bin/seatunnel.sh --config $SEATUNNEL_HOME/config/v2.batch.config.template`, If this job run finished, it indicates successful client deployment.
@@ -177,13 +172,10 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 
 #### 3.5 Config application and Run SeaTunnel Web Backend Server
 
-* Edit `apache-seatunnel-web-${project.version}/conf/application.yml` Fill in the database connection information and DS interface related information in the file.
-* Edit `seatunnel-server/seatunnel-app/src/main/resources/application.yml`, add `jwt.secretKey` value. Eg: https://github.com/apache/seatunnel(Notice that cannot be too short).
-
-![image](docs/images/application_config.png)
+* From the extracted package root, copy `.env.example` to `.env` and fill in `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET_KEY`, `SEATUNNEL_HOME`, and `ST_WEB_BASEDIR_PATH`. On Windows, use forward slashes in paths. Do not write secrets into `application.yml`.
 
 * Copy `$SEATUNNEL_HOME/config/hazelcast-client.yaml` to `apache-seatunnel-web-${project.version}/conf/`
-* Copy `apache-seatunnel-2.3.11/connectors/plugin-mapping.properties` file to `apache-seatunnel-web-${project.version}/conf/` dir.
+* Copy `apache-seatunnel-2.3.13/connectors/plugin-mapping.properties` file to `apache-seatunnel-web-${project.version}/conf/` dir.
 
 #### 3.6 Start SeaTunnel Web
 
@@ -191,6 +183,8 @@ tar -zxvf apache-seatunnel-web-${project.version}.tar.gz
 cd apache-seatunnel-web-${project.version}
 sh bin/seatunnel-backend-daemon.sh start
 ```
+
+Run the daemon from the package root so Java can load `.env`; the script does not require these values to be exported in the shell.
 
 Accessing in a browser http://127.0.0.1:8801/ui/ Okay, the default username and password are admin/admin.
 

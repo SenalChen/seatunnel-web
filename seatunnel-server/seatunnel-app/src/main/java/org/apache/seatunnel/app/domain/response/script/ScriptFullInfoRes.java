@@ -17,13 +17,12 @@
 
 package org.apache.seatunnel.app.domain.response.script;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "scriptFullInfoRes", description = "script full info")
+@Schema(name = "scriptFullInfoRes", description = "script full info")
 public class ScriptFullInfoRes extends BaseScriptInfoRes {
-    @ApiModelProperty(value = "script content", dataType = "String")
+    @Schema(description = "script content", implementation = String.class)
     private String content;
 }

@@ -24,9 +24,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-
-import javax.annotation.Resource;
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.annotation.Resource;
 
 @RequestMapping("/seatunnel/api/v1/job/env")
 @RestController
@@ -35,7 +34,7 @@ public class EnvController {
     @Resource private IJobEnvService jobEnvService;
 
     @GetMapping("")
-    @ApiOperation(value = "get job env config parameters", httpMethod = "GET")
+    @Operation(summary = "get job env config parameters")
     public Result<String> getJobEnvFormStructure() {
         return Result.success(JsonUtils.toJsonString(jobEnvService.getJobEnvFormStructure()));
     }

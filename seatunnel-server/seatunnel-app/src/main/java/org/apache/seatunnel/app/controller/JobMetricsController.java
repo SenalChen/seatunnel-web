@@ -32,15 +32,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-
-import javax.annotation.Resource;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import jakarta.annotation.Resource;
 
 import java.io.IOException;
 import java.util.List;
 
-/** @Description @ClassName JobMetricsController @Author zhang @Date 2023/7/6 18:30 */
+/**
+ * @Description @ClassName JobMetricsController @Author zhang @Date 2023/7/6 18:30
+ */
 @RequestMapping("/seatunnel/api/v1/job/metrics")
 @RestController
 public class JobMetricsController {
@@ -48,26 +49,29 @@ public class JobMetricsController {
     @Resource private IJobMetricsService jobMetricsService;
 
     @GetMapping("/detail")
-    @ApiOperation(value = "get the job pipeline detail metrics", httpMethod = "GET")
+    @Operation(summary = "get the job pipeline detail metrics")
     public Result<List<JobPipelineDetailMetricsRes>> detail(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws IOException {
 
         return Result.success(jobMetricsService.getJobPipelineDetailMetricsRes(jobInstanceId));
     }
 
     @GetMapping("/dag")
-    @ApiOperation(value = "get the job pipeline dag", httpMethod = "GET")
+    @Operation(summary = "get the job pipeline dag")
     public Result<JobDAG> getJobDAG(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws JsonProcessingException {
         return Result.success(jobMetricsService.getJobDAG(jobInstanceId));
     }
 
     @GetMapping("/summary")
-    @ApiOperation(value = "get the job pipeline summary metrics", httpMethod = "GET")
+    @Operation(summary = "get the job pipeline summary metrics")
     public Result<List<JobPipelineSummaryMetricsRes>> summary(
-            @ApiParam(value = "jobInstanceId", required = true) @RequestParam Long jobInstanceId)
+            @Parameter(description = "jobInstanceId", required = true) @RequestParam
+                    Long jobInstanceId)
             throws IOException {
         return Result.success(jobMetricsService.getJobPipelineSummaryMetrics(jobInstanceId));
     }

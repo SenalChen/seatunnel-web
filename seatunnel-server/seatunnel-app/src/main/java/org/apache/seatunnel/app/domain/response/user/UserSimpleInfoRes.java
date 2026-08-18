@@ -18,12 +18,12 @@
 package org.apache.seatunnel.app.domain.response.user;
 
 import com.google.common.collect.Maps;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Map;
 
-@ApiModel(value = "userSimpleInfoRes", description = "user simple information")
+@Schema(name = "userSimpleInfoRes", description = "user simple information")
 @Data
 public class UserSimpleInfoRes extends BaseUserInfoRes {
 

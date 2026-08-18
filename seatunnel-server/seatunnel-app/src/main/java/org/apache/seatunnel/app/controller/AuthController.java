@@ -25,12 +25,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-
-import javax.annotation.Resource;
-import javax.validation.constraints.NotNull;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.annotation.Resource;
+import jakarta.validation.constraints.NotNull;
 
 @RequestMapping("/seatunnel/api/v1/auth")
 @RestController
@@ -39,10 +39,16 @@ public class AuthController {
     @Resource private IRoleService roleServiceImpl;
 
     @GetMapping("/userRole")
-    @ApiOperation(value = "check relation between user and role", httpMethod = "GET")
-    @ApiImplicitParams({
-        @ApiImplicitParam(name = "username", value = "user name", dataType = "String"),
-        @ApiImplicitParam(name = "roleName", value = "role name", dataType = "String"),
+    @Operation(summary = "check relation between user and role")
+    @Parameters({
+        @Parameter(
+                name = "username",
+                description = "user name",
+                schema = @Schema(implementation = String.class)),
+        @Parameter(
+                name = "roleName",
+                description = "role name",
+                schema = @Schema(implementation = String.class)),
     })
     public Result<Boolean> userRole(
             @RequestParam("username") @NotNull String username,

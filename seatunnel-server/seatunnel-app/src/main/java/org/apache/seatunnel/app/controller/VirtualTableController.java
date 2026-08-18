@@ -39,11 +39,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
-
-import javax.annotation.Resource;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.annotation.Resource;
 
 import java.util.List;
 import java.util.Map;
@@ -58,31 +58,31 @@ public class VirtualTableController extends BaseController {
     @Resource(name = "userDaoImpl")
     private IUserDao userMapper;
 
-    @ApiOperation(value = "create virtual table", httpMethod = "POST")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "create virtual table")
+    @Parameters({
+        @Parameter(
                 name = "tableReq",
-                value = "virtual table request",
+                description = "virtual table request",
                 required = true,
-                dataType = "VirtualTableReq")
+                schema = @Schema(implementation = VirtualTableReq.class))
     })
     @PostMapping("/create")
     Result<String> createVirtualTable(@RequestBody VirtualTableReq tableReq) {
         return Result.success(virtualTableService.createVirtualTable(tableReq));
     }
 
-    @ApiOperation(value = "update virtual table", httpMethod = "PUT")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "update virtual table")
+    @Parameters({
+        @Parameter(
                 name = "id",
-                value = "virtual table id",
+                description = "virtual table id",
                 required = true,
-                dataType = "String"),
-        @ApiImplicitParam(
+                schema = @Schema(implementation = String.class)),
+        @Parameter(
                 name = "tableReq",
-                value = "virtual table request",
+                description = "virtual table request",
                 required = true,
-                dataType = "VirtualTableReq")
+                schema = @Schema(implementation = VirtualTableReq.class))
     })
     @PutMapping("/{id}")
     Result<Boolean> updateVirtualTable(
@@ -90,20 +90,20 @@ public class VirtualTableController extends BaseController {
         return Result.success(virtualTableService.updateVirtualTable(id, tableReq));
     }
 
-    @ApiOperation(value = "check virtual table valid", httpMethod = "GET")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "check virtual table valid")
+    @Parameters({
+        @Parameter(
                 name = "virtualTableReq",
-                value = "virtual table request",
+                description = "virtual table request",
                 required = true,
-                dataType = "VirtualTableReq")
+                schema = @Schema(implementation = VirtualTableReq.class))
     })
     @GetMapping("/check/valid")
     Result<Boolean> checkVirtualTableValid(@RequestBody VirtualTableReq virtualTableReq) {
         return Result.success(virtualTableService.checkVirtualTableValid(virtualTableReq));
     }
 
-    @ApiOperation(value = "get support field type", httpMethod = "GET")
+    @Operation(summary = "get support field type")
     @GetMapping("/support/field_type")
     Result<List<String>> getSupportFieldType(@RequestParam("pluginName") String pluginName) {
         // return Result.success(virtualTableService.queryTableDynamicTable(pluginName));
@@ -111,26 +111,26 @@ public class VirtualTableController extends BaseController {
         return null;
     }
 
-    @ApiOperation(value = "delete virtual table", httpMethod = "DELETE")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "delete virtual table")
+    @Parameters({
+        @Parameter(
                 name = "id",
-                value = "virtual table id",
+                description = "virtual table id",
                 required = true,
-                dataType = "String")
+                schema = @Schema(implementation = String.class))
     })
     @DeleteMapping("/{id}")
     Result<Boolean> deleteVirtualTable(@PathVariable("id") String id) {
         return Result.success(virtualTableService.deleteVirtualTable(id));
     }
 
-    @ApiOperation(value = "query virtual table detail by id", httpMethod = "GET")
-    @ApiImplicitParams({
-        @ApiImplicitParam(
+    @Operation(summary = "query virtual table detail by id")
+    @Parameters({
+        @Parameter(
                 name = "id",
-                value = "virtual table id",
+                description = "virtual table id",
                 required = true,
-                dataType = "String")
+                schema = @Schema(implementation = String.class))
     })
     @GetMapping("/{id}")
     Result<VirtualTableDetailRes> queryVirtualTable(@PathVariable("id") String id) {

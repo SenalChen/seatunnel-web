@@ -17,48 +17,47 @@
 
 package org.apache.seatunnel.app.domain.response.job;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
 
-@ApiModel(value = "jobDefinitionResponse", description = "job definition response")
+@Schema(name = "jobDefinitionResponse", description = "job definition response")
 @Data
 public class JobDefinitionRes {
-    @ApiModelProperty(value = "job definition id", dataType = "Long")
+    @Schema(description = "job definition id", implementation = Long.class)
     private long id;
 
-    @ApiModelProperty(value = "job name", dataType = "String")
+    @Schema(description = "job name", implementation = String.class)
     private String name;
 
-    @ApiModelProperty(value = "job description", dataType = "String")
+    @Schema(description = "job description", implementation = String.class)
     private String description;
 
-    @ApiModelProperty(value = "job type", dataType = "String")
+    @Schema(description = "job type", implementation = String.class)
     private String jobType;
 
-    @ApiModelProperty(value = "create user id", dataType = "Integer")
+    @Schema(description = "create user id", implementation = Integer.class)
     private int createUserId;
 
-    @ApiModelProperty(value = "update user id", dataType = "Integer")
+    @Schema(description = "update user id", implementation = Integer.class)
     private int updateUserId;
 
-    @ApiModelProperty(value = "create user name", dataType = "String")
+    @Schema(description = "create user name", implementation = String.class)
     private String createUserName;
 
-    @ApiModelProperty(value = "update user name", dataType = "String")
+    @Schema(description = "update user name", implementation = String.class)
     private String updateUserName;
 
-    @ApiModelProperty(value = "job create time", dataType = "String")
+    @Schema(description = "job create time", implementation = String.class)
     private Date createTime;
 
-    @ApiModelProperty(value = "job update time", dataType = "String")
+    @Schema(description = "job update time", implementation = String.class)
     private Date updateTime;
 
-    @ApiModelProperty(value = "project code", dataType = "Long")
+    @Schema(description = "project code", implementation = Long.class)
     private long projectCode;
 
-    @ApiModelProperty(value = "project name", dataType = "String")
+    @Schema(description = "project name", implementation = String.class)
     private String projectName;
 }

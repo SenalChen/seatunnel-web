@@ -33,6 +33,7 @@ import org.apache.seatunnel.app.dynamicforms.FormStructure;
 import org.apache.seatunnel.app.thirdparty.datasource.AbstractDataSourceConfigSwitcher;
 import org.apache.seatunnel.common.constants.PluginType;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -91,6 +92,8 @@ public abstract class BaseJdbcDataSourceConfigSwitcher extends AbstractDataSourc
                 && pluginType.equals(PluginType.SINK)) {
             addOptionalOptions.add(DATABASE_SCHEMA);
         }
+        List<String> effectiveExcludedKeys = new ArrayList<>(excludedKeys);
+        effectiveExcludedKeys.addAll(filterFieldMap.get(pluginType));
         return super.filterOptionRule(
                 connectorName,
                 dataSourceOptionRule,
@@ -100,7 +103,7 @@ public abstract class BaseJdbcDataSourceConfigSwitcher extends AbstractDataSourc
                 connectorOptionRule,
                 addRequiredOptions,
                 addOptionalOptions,
-                filterFieldMap.get(pluginType));
+                effectiveExcludedKeys);
     }
 
     @Override

@@ -17,22 +17,23 @@
 
 package org.apache.seatunnel.app.domain.request.workspace;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.validation.constraints.NotNull;
-
-@ApiModel(value = "WorkspaceReq", description = "workspace create request")
+@Schema(name = "WorkspaceReq", description = "workspace create request")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class WorkspaceReq {
-    @ApiModelProperty(value = "workspace name", required = true, dataType = "String")
+    @Schema(
+            description = "workspace name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     @NotNull private String workspaceName;
 
-    @ApiModelProperty(value = "workspace description", dataType = "String")
+    @Schema(description = "workspace description", implementation = String.class)
     private String description;
 }

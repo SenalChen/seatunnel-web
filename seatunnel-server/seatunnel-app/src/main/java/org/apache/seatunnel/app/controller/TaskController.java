@@ -38,12 +38,12 @@
 // import org.springframework.web.bind.annotation.RequestParam;
 // import org.springframework.web.bind.annotation.RestController;
 //
-// import io.swagger.annotations.ApiOperation;
-// import io.swagger.annotations.ApiParam;
-// import springfox.documentation.annotations.ApiIgnore;
+// import io.swagger.v3.oas.annotations.Operation;
+// import io.swagger.v3.oas.annotations.Parameter;
+// import io.swagger.v3.oas.annotations.Hidden;
 //
-// import javax.annotation.Resource;
-// import javax.validation.constraints.NotNull;
+// import jakarta.annotation.Resource;
+// import jakarta.validation.constraints.NotNull;
 //
 // @RequestMapping("/seatunnel/api/v1/task")
 // @RestController
@@ -52,11 +52,12 @@
 //    @Resource private ITaskService iTaskService;
 //
 //    @PatchMapping("/{jobId}/recycle")
-//    @ApiOperation(value = "recycle job", httpMethod = "PATCH")
+//    @Operation(summary = "recycle job")
 //    Result<Void> recycle(
-//            @ApiParam(value = "job id", required = true) @PathVariable(value = "jobId") Long
+//            @Parameter(description = "job id", required = true) @PathVariable(value = "jobId")
+// Long
 // jobId,
-//            @ApiIgnore @UserId Integer operatorId) {
+//            @Hidden @UserId Integer operatorId) {
 //        final RecycleScriptReq req = new RecycleScriptReq();
 //        req.setJobId(jobId);
 //        req.setOperatorId(operatorId);
@@ -66,11 +67,12 @@
 //    }
 //
 //    @GetMapping("/job")
-//    @ApiOperation(value = "list job", httpMethod = "GET")
+//    @Operation(summary = "list job")
 //    Result<PageInfo<JobSimpleInfoRes>> listJob(
-//            @ApiParam(value = "job name") @RequestParam(required = false) String name,
-//            @ApiParam(value = "page num", required = true) @RequestParam Integer pageNo,
-//            @ApiParam(value = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "job name") @RequestParam(required = false) String name,
+//            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize)
+// {
 //        final JobListReq req = new JobListReq();
 //        req.setName(name);
 //        req.setPageNo(pageNo);
@@ -80,12 +82,13 @@
 //    }
 //
 //    @GetMapping("/instance")
-//    @ApiOperation(value = "list instance", httpMethod = "GET")
+//    @Operation(summary = "list instance")
 //    Result<PageInfo<InstanceSimpleInfoRes>> listInstance(
-//            @ApiParam(value = "job name", required = false) @RequestParam(required = false)
+//            @Parameter(description = "job name", required = false) @RequestParam(required = false)
 //                    String name,
-//            @ApiParam(value = "page num", required = true) @RequestParam Integer pageNo,
-//            @ApiParam(value = "page size", required = true) @RequestParam Integer pageSize) {
+//            @Parameter(description = "page num", required = true) @RequestParam Integer pageNo,
+//            @Parameter(description = "page size", required = true) @RequestParam Integer pageSize)
+// {
 //        final InstanceListReq req = new InstanceListReq();
 //        req.setName(name);
 //        req.setPageNo(pageNo);
@@ -95,12 +98,13 @@
 //    }
 //
 //    @PostMapping("/{objectId}/execute")
-//    @ApiOperation(value = "execute script temporary", httpMethod = "POST")
+//    @Operation(summary = "execute script temporary")
 //    Result<InstanceSimpleInfoRes> tmpExecute(
-//            @ApiParam(value = "object id", required = true) @PathVariable(value = "objectId")
+//            @Parameter(description = "object id", required = true) @PathVariable(value =
+// "objectId")
 //                    Long objectId,
 //            @RequestBody @NotNull ExecuteReq req,
-//            @ApiIgnore @UserId Integer operatorId) {
+//            @Hidden @UserId Integer operatorId) {
 //        req.setObjectId(objectId);
 //        req.setOperatorId(operatorId);
 //
@@ -108,18 +112,18 @@
 //    }
 //
 //    @GetMapping("/{taskInstanceId}")
-//    @ApiOperation(value = "query instance log", httpMethod = "GET")
+//    @Operation(summary = "query instance log")
 //    Result<InstanceLogRes> queryInstanceLog(
-//            @ApiParam(value = "task instance id", required = true)
+//            @Parameter(description = "task instance id", required = true)
 //                    @PathVariable(value = "taskInstanceId")
 //                    Long taskInstanceId) {
 //        return Result.success(iTaskService.queryInstanceLog(taskInstanceId));
 //    }
 //
 //    @PatchMapping("/{taskInstanceId}")
-//    @ApiOperation(value = "kill running instance", httpMethod = "POST")
+//    @Operation(summary = "kill running instance")
 //    Result<Void> kill(
-//            @ApiParam(value = "task instance id", required = true)
+//            @Parameter(description = "task instance id", required = true)
 //                    @PathVariable(value = "taskInstanceId")
 //                    Long taskInstanceId) {
 //        iTaskService.kill(taskInstanceId);

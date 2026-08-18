@@ -17,34 +17,40 @@
 
 package org.apache.seatunnel.app.domain.response.script;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
 public class BaseScriptInfoRes {
-    @ApiModelProperty(value = "script id", dataType = "int")
+    @Schema(description = "script id", implementation = int.class)
     private int id;
 
-    @ApiModelProperty(value = "script name", dataType = "String")
+    @Schema(description = "script name", implementation = String.class)
     private String name;
 
-    @ApiModelProperty(value = "script status", dataType = "String")
+    @Schema(description = "script status", implementation = String.class)
     private String status;
 
-    @ApiModelProperty(value = "script type", dataType = "type")
+    @Schema(description = "script type")
     private byte type;
 
-    @ApiModelProperty(value = "script creator id", required = true, dataType = "Integer")
+    @Schema(
+            description = "script creator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer creatorId;
 
-    @ApiModelProperty(value = "script mender id", required = true, dataType = "Integer")
+    @Schema(
+            description = "script mender id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     private Integer menderId;
 
-    @ApiModelProperty(value = "script create time", dataType = "Date")
+    @Schema(description = "script create time", implementation = Date.class)
     private Date createTime;
 
-    @ApiModelProperty(value = "script update time", dataType = "Date")
+    @Schema(description = "script update time", implementation = Date.class)
     private Date updateTime;
 }

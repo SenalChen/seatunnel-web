@@ -17,44 +17,47 @@
 
 package org.apache.seatunnel.app.domain.request.datasource;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "Virtual Table Field Request", description = "create ")
+@Schema(name = "Virtual Table Field Request", description = "create ")
 public class VirtualTableFieldReq {
 
-    @ApiModelProperty(value = "field name", required = true, dataType = "String")
+    @Schema(
+            description = "field name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldName;
 
-    @ApiModelProperty(
-            value = "field type",
-            required = true,
-            dataType = "String",
+    @Schema(
+            description = "field type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class,
             example = "varchar")
     private String fieldType;
 
-    @ApiModelProperty(
-            value = "field length",
-            dataType = "Boolean",
-            example = "true",
-            notes = "default false")
+    @Schema(
+            description = "field length; default false",
+            implementation = Boolean.class,
+            example = "true")
     private Boolean nullable;
 
-    @ApiModelProperty(value = "field default value", dataType = "String", example = "10")
+    @Schema(description = "field default value", implementation = String.class, example = "10")
     private String defaultValue;
 
-    @ApiModelProperty(
-            value = "primary key",
-            dataType = "Boolean",
-            example = "true",
-            notes = "default false, only one field can be primary key")
+    @Schema(
+            description = "primary key; default false, only one field can be primary key",
+            implementation = Boolean.class,
+            example = "true")
     private Boolean primaryKey;
 
-    @ApiModelProperty(value = "field comment", dataType = "String", example = "this is a comment")
+    @Schema(
+            description = "field comment",
+            implementation = String.class,
+            example = "this is a comment")
     private String fieldComment;
 
-    @ApiModelProperty(value = "field extra", dataType = "String", example = "this is a extra")
+    @Schema(description = "field extra", implementation = String.class, example = "this is a extra")
     private String fieldExtra;
 }

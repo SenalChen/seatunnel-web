@@ -17,38 +17,46 @@
 
 package org.apache.seatunnel.app.domain.response.datasource;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@ApiModel(value = "VirtualTable Field Response", description = "virtual table field info")
+@Schema(name = "VirtualTable Field Response", description = "virtual table field info")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class VirtualTableFieldRes {
 
-    @ApiModelProperty(value = "field name", required = true, dataType = "String")
+    @Schema(
+            description = "field name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldName;
 
-    @ApiModelProperty(value = "field type", required = true, dataType = "String")
+    @Schema(
+            description = "field type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String fieldType;
 
-    @ApiModelProperty(value = "field length", required = true, dataType = "Boolean")
+    @Schema(
+            description = "field length",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Boolean.class)
     private Boolean nullable;
 
-    @ApiModelProperty(value = "field default value", dataType = "String")
+    @Schema(description = "field default value", implementation = String.class)
     private String defaultValue;
 
-    @ApiModelProperty(value = "primary key", dataType = "Boolean")
+    @Schema(description = "primary key", implementation = Boolean.class)
     private Boolean primaryKey;
 
-    @ApiModelProperty(value = "field comment", dataType = "String")
+    @Schema(description = "field comment", implementation = String.class)
     private String fieldComment;
 
-    @ApiModelProperty(value = "field extra", dataType = "String")
+    @Schema(description = "field extra", implementation = String.class)
     private String fieldExtra;
 }

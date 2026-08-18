@@ -19,19 +19,21 @@ package org.apache.seatunnel.app.domain.request.job;
 
 import org.apache.seatunnel.app.domain.request.connector.BusinessMode;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "JobDefinition Request", description = "job info")
+@Schema(name = "JobDefinition Request", description = "job info")
 public class JobReq {
-    @ApiModelProperty(value = "job name", required = true, dataType = "String")
+    @Schema(
+            description = "job name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 
-    @ApiModelProperty(value = "job description", dataType = "String")
+    @Schema(description = "job description", implementation = String.class)
     private String description;
 
-    @ApiModelProperty(value = "job type", dataType = "String")
+    @Schema(description = "job type", implementation = String.class)
     private BusinessMode jobType;
 }

@@ -17,22 +17,33 @@
 
 package org.apache.seatunnel.app.domain.request.user;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import javax.validation.constraints.NotNull;
 
 @Data
 public class BaseUserReq {
-    @ApiModelProperty(value = "user name", required = true, dataType = "String")
+    @Schema(
+            description = "user name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String username;
 
-    @ApiModelProperty(value = "user password", required = true, dataType = "String")
+    @Schema(
+            description = "user password",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String password;
 
-    @ApiModelProperty(value = "user status", required = true, dataType = "Integer")
+    @Schema(
+            description = "user status",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private Byte status;
 
-    @ApiModelProperty(value = "user type", required = true, dataType = "Integer")
+    @Schema(
+            description = "user type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private Byte type;
 }

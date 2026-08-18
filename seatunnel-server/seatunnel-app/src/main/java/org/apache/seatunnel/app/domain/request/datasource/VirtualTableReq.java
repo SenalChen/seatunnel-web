@@ -17,32 +17,40 @@
 
 package org.apache.seatunnel.app.domain.request.datasource;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
 import java.util.Map;
 
 @Data
-@ApiModel(value = "VirtualTable Request", description = "virtual table info")
+@Schema(name = "VirtualTable Request", description = "virtual table info")
 public class VirtualTableReq {
 
-    @ApiModelProperty(value = "datasource id", required = true, dataType = "String")
+    @Schema(
+            description = "datasource id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String datasourceId;
 
-    @ApiModelProperty(value = "database name", required = true, dataType = "String")
+    @Schema(
+            description = "database name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String databaseName;
 
-    @ApiModelProperty(value = "table name", required = true, dataType = "String")
+    @Schema(
+            description = "table name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String tableName;
 
-    @ApiModelProperty(value = "table description", dataType = "String")
+    @Schema(description = "table description", implementation = String.class)
     private String description;
 
-    @ApiModelProperty(value = "table properties", dataType = "Map")
+    @Schema(description = "table properties", implementation = Map.class)
     private Map<String, String> databaseProperties;
 
-    @ApiModelProperty(value = "table fields", dataType = "List")
+    @Schema(description = "table fields", implementation = List.class)
     private List<VirtualTableFieldReq> tableFields;
 }

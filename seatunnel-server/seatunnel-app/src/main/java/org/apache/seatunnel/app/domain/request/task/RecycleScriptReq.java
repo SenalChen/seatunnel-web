@@ -17,18 +17,22 @@
 
 package org.apache.seatunnel.app.domain.request.task;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
-
 @Data
-@ApiModel(value = "recycleScriptReq", description = "recycle script")
+@Schema(name = "recycleScriptReq", description = "recycle script")
 public class RecycleScriptReq {
-    @ApiModelProperty(value = "script id", required = true, dataType = "Integer")
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private long jobId;
 
-    @ApiModelProperty(value = "operator id", required = true, dataType = "Integer")
+    @Schema(
+            description = "operator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class)
     @NotNull private int operatorId;
 }

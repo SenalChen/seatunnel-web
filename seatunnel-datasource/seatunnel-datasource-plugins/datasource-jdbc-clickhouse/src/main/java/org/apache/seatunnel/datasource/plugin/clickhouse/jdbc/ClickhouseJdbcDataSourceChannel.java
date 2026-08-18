@@ -166,8 +166,14 @@ public class ClickhouseJdbcDataSourceChannel implements DataSourceChannel {
 
     private Connection getConnection(Map<String, String> requestParams, String databaseName)
             throws SQLException, ClassNotFoundException {
-        checkNotNull(requestParams.get(ClickhouseOptionRule.DRIVER.key()));
+        String driverParam = requestParams.get(ClickhouseOptionRule.DRIVER.key());
+        checkNotNull(driverParam);
         checkNotNull(requestParams.get(ClickhouseOptionRule.URL.key()), "Jdbc url cannot be null");
+        // 插件由 DatasourceClassLoader 加载；用 TCCL 初始化驱动，DriverManager 才能识别
+        Class.forName(
+                resolveDriverClassName(driverParam),
+                true,
+                Thread.currentThread().getContextClassLoader());
         String url =
                 JdbcUtils.replaceDatabase(
                         requestParams.get(ClickhouseOptionRule.URL.key()), databaseName);
@@ -177,5 +183,14 @@ public class ClickhouseJdbcDataSourceChannel implements DataSourceChannel {
             return DriverManager.getConnection(url, username, password);
         }
         return DriverManager.getConnection(url);
+    }
+
+    /** driver 传枚举名 ClickHouse 或 JDBC 驱动全限定类名 */
+    private static String resolveDriverClassName(String driverParam) {
+        try {
+            return ClickhouseOptionRule.DriverType.valueOf(driverParam).getDriverClassName();
+        } catch (IllegalArgumentException ignored) {
+            return driverParam;
+        }
     }
 }

@@ -17,11 +17,11 @@
 
 package org.apache.seatunnel.app.domain.response.user;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "addUserRes", description = "add user response")
+@Schema(name = "addUserRes", description = "add user response")
 public class AddUserRes {
     private int id;
 }

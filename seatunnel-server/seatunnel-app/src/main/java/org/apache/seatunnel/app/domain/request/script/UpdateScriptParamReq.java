@@ -17,21 +17,26 @@
 
 package org.apache.seatunnel.app.domain.request.script;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
-
-import javax.validation.constraints.NotEmpty;
 
 import java.util.Map;
 
 @Data
-@ApiModel(value = "update", description = "update script param request")
+@Schema(name = "update", description = "update script param request")
 public class UpdateScriptParamReq {
-    @ApiModelProperty(value = "script id", required = true, dataType = "Integer", hidden = true)
+    @Schema(
+            description = "script id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
+            hidden = true)
     private Integer scriptId;
 
-    @ApiModelProperty(value = "script params", required = true, dataType = "Map")
+    @Schema(
+            description = "script params",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Map.class)
     @NotEmpty
     private Map<String, String> params;
 }

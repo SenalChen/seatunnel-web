@@ -19,13 +19,15 @@ package org.apache.seatunnel.app.domain.request.task;
 
 import org.apache.seatunnel.app.domain.request.BasePageReq;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "listJobReq", description = "list job")
+@Schema(name = "listJobReq", description = "list job")
 public class JobListReq extends BasePageReq {
-    @ApiModelProperty(value = "job name", required = true, dataType = "String")
+    @Schema(
+            description = "job name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 }

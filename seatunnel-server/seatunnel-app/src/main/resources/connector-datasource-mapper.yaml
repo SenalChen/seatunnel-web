@@ -36,6 +36,14 @@ connector-datasource-mapper:
       dataSources:
         - Kafka
 
+    Http:
+      dataSources:
+        - Http
+
+    SftpFile:
+      dataSources:
+        - SFTP
+
     StarRocks:
       dataSources:
         - StarRocks
@@ -71,6 +79,10 @@ connector-datasource-mapper:
     Hive:
       dataSources:
         - Hive
+
+    Iceberg:
+      dataSources:
+        - Iceberg
 
   sourceDatasourceFeatures:
     JDBC-Mysql:
@@ -114,6 +126,18 @@ connector-datasource-mapper:
         - SPLIT_TABLE
 
     Kafka:
+      businessMode:
+        - DATA_INTEGRATION
+      sceneMode:
+        - SINGLE_TABLE
+
+    Http:
+      businessMode:
+        - DATA_INTEGRATION
+      sceneMode:
+        - SINGLE_TABLE
+
+    SFTP:
       businessMode:
         - DATA_INTEGRATION
       sceneMode:
@@ -165,7 +189,12 @@ connector-datasource-mapper:
       sceneMode:
         - SINGLE_TABLE
         - MULTIPLE_TABLE
-
+    Iceberg:
+      businessMode:
+        - DATA_INTEGRATION
+      sceneMode:
+        - SINGLE_TABLE
+        - MULTIPLE_TABLE
     Hive:
       businessMode:
         - DATA_INTEGRATION
@@ -244,6 +273,12 @@ connector-datasource-mapper:
       sceneMode:
         - SINGLE_TABLE
 
+    SFTP:
+      businessMode:
+        - DATA_INTEGRATION
+      sceneMode:
+        - SINGLE_TABLE
+
     MongoDB:
       businessMode:
         - DATA_INTEGRATION
@@ -270,3 +305,11 @@ connector-datasource-mapper:
         - DATA_INTEGRATION
       sceneMode:
         - SINGLE_TABLE
+
+    Iceberg:
+      businessMode:
+        - DATA_INTEGRATION
+        - DATA_REPLICA
+      sceneMode:
+        - SINGLE_TABLE
+        - MULTIPLE_TABLE

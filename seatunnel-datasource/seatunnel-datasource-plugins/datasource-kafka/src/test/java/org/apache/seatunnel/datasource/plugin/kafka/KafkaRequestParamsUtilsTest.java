@@ -32,7 +32,7 @@ class KafkaRequestParamsUtilsTest {
     void parsePropertiesFromRequestParams() {
         Map<String, String> requestParams =
                 new ImmutableMap.Builder<String, String>()
-                        .put(KafkaOptionRule.BOOTSTRAP_SERVERS.key(), "localhost:9092")
+                        .put(KafkaOptionRule.BOOTSTRAP_SERVERS.key(), "60.245.209.89:9092")
                         .put(
                                 KafkaOptionRule.KAFKA_CONFIG.key(),
                                 "{" + "security.protocol = SASL_PLAINTEXT" + "}")
@@ -50,7 +50,7 @@ class KafkaRequestParamsUtilsTest {
                                 new ImmutableMap.Builder<String, String>()
                                         .put(
                                                 KafkaOptionRule.BOOTSTRAP_SERVERS.key(),
-                                                "localhost:9092")
+                                                "60.245.209.91:9092")
                                         .put(KafkaOptionRule.KAFKA_CONFIG.key(), "{}")
                                         .build()));
 
@@ -64,7 +64,7 @@ class KafkaRequestParamsUtilsTest {
                                 new ImmutableMap.Builder<String, String>()
                                         .put(
                                                 KafkaOptionRule.BOOTSTRAP_SERVERS.key(),
-                                                "localhost:9092")
+                                                "60.245.209.89:9092")
                                         .put(KafkaOptionRule.KAFKA_CONFIG.key(), "")
                                         .build()));
     }

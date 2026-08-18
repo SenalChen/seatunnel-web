@@ -30,7 +30,7 @@ import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import java.util.List;
 import java.util.Locale;
@@ -80,9 +80,11 @@ public class SeatunnelWebAdapter implements WebMvcConfigurer {
                         "/swagger-resources/**",
                         "/webjars/**",
                         "/v2/**",
+                        "/v3/api-docs/**",
                         "*.html",
                         "/ui/**",
                         "/error",
+                        "/swagger-ui/**",
                         "/swagger-ui.html**");
     }
 

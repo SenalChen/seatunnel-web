@@ -17,12 +17,12 @@
 
 package org.apache.seatunnel.app.domain.response;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.Collections;
 import java.util.List;
 
-@ApiModel(value = "pageInfo", description = "page info")
+@Schema(name = "pageInfo", description = "page info")
 @SuppressWarnings("MagicNumber")
 public class PageInfo<T> {
     private List<T> data = Collections.emptyList();
@@ -30,10 +30,12 @@ public class PageInfo<T> {
     private Integer totalPage = 0;
     private Integer pageNo = 1;
     private Integer pageSize = 20;
+
     /** current page */
     private Integer currentPage = 0;
 
-    public PageInfo() {};
+    public PageInfo() {}
+    ;
 
     public PageInfo(Integer currentPage, Integer pageSize) {
         if (currentPage == null) {

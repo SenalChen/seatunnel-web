@@ -17,28 +17,35 @@
 
 package org.apache.seatunnel.app.domain.request.script;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
-
 @Data
-@ApiModel(value = "addEmptyScriptReq", description = "add a new empty script")
+@Schema(name = "addEmptyScriptReq", description = "add a new empty script")
 public class CreateScriptReq {
-    @ApiModelProperty(value = "script name", required = true, dataType = "String")
+    @Schema(
+            description = "script name",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String name;
 
-    @ApiModelProperty(value = "script type", required = true, dataType = "Byte")
+    @Schema(
+            description = "script type",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Byte.class)
     @NotNull private Byte type;
 
-    @ApiModelProperty(
-            value = "script creator id",
-            required = true,
-            dataType = "Integer",
+    @Schema(
+            description = "script creator id",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = Integer.class,
             hidden = true)
     @NotNull private Integer creatorId;
 
-    @ApiModelProperty(value = "script content", required = true, dataType = "String")
+    @Schema(
+            description = "script content",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            implementation = String.class)
     private String content;
 }

@@ -30,10 +30,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-
-import javax.annotation.Resource;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import jakarta.annotation.Resource;
 
 @RestController
 @RequestMapping("/seatunnel/api/v1/job/table")
@@ -43,15 +42,15 @@ public class TableSchemaController {
 
     @PostMapping("/schema")
     Result<TableSchemaRes> querySchemaMapping(
-            @ApiParam(value = "datasource plugin name", required = true) @RequestParam
+            @Parameter(description = "datasource plugin name", required = true) @RequestParam
                     String pluginName,
-            @ApiParam(value = "task info", required = true) @RequestBody
+            @Parameter(description = "task info", required = true) @RequestBody
                     TableSchemaReq tableSchemaReq) {
         return Result.success(tableSchemaService.getSeaTunnelSchema(pluginName, tableSchemaReq));
     }
 
     @PostMapping("/check")
-    @ApiOperation(value = "check database and table is exist", httpMethod = "POST")
+    @Operation(summary = "check database and table is exist")
     public Result<DataSourceOption> checkDatabaseAndTable(
             @RequestParam String datasourceId, @RequestBody DataSourceOption dataSourceOption) {
         return Result.success(
@@ -60,7 +59,7 @@ public class TableSchemaController {
 
     @GetMapping("/column-projection")
     Result<Boolean> queryColumnProjection(
-            @ApiParam(value = "datasource plugin name", required = true) @RequestParam
+            @Parameter(description = "datasource plugin name", required = true) @RequestParam
                     String pluginName) {
         return Result.success(tableSchemaService.getColumnProjection(pluginName));
     }

@@ -17,18 +17,17 @@
 
 package org.apache.seatunnel.app.domain.request.task;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
 @Data
-@ApiModel(value = "instanceLogRes", description = "instance log")
+@Schema(name = "instanceLogRes", description = "instance log")
 @Builder
 public class InstanceLogRes {
-    @ApiModelProperty(value = "instance id", dataType = "long")
+    @Schema(description = "instance id", implementation = long.class)
     private long instanceId;
 
-    @ApiModelProperty(value = "instance id", dataType = "String")
+    @Schema(description = "instance id", implementation = String.class)
     private String logContent;
 }

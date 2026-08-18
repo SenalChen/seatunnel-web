@@ -17,9 +17,9 @@
 
 package org.apache.seatunnel.app.domain.response.script;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-@ApiModel(value = "scriptSimpleInfoRes", description = "script simple information")
+@Schema(name = "scriptSimpleInfoRes", description = "script simple information")
 @Data
 public class ScriptSimpleInfoRes extends BaseScriptInfoRes {}
